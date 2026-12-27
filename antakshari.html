@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2A2B">
+<meta name="description" content="Antakshari — Dadi ke saath gaane ki chain. Ek phone, poora ghar.">
+<title>Antakshari — Dadi ke saath</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2A2B'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23FF8A2B' font-family='sans-serif' font-weight='bold'%3E%E0%A4%85%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --ink:#0E2A2B; --ink2:#153A3B; --ink3:#1D4A4A;
+  --cream:#FFF6E3; --cream2:#F3E3C4;
+  --saffron:#FF8A2B; --saffron2:#C9620F; --pink:#FF5E7A; --leaf:#2BB673; --gold:#F4C95D;
+}
+body{
+  background:
+    radial-gradient(80% 50% at 20% -5%, rgba(255,138,43,.22) 0%, rgba(255,138,43,0) 60%),
+    radial-gradient(90% 60% at 100% 105%, rgba(43,182,115,.18) 0%, rgba(43,182,115,0) 62%),
+    var(--ink);
+  color:var(--cream);
+  font-family:"DejaVu Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  min-height:100dvh;-webkit-font-smoothing:antialiased;
+}
+.app{max-width:620px;margin:0 auto;padding:14px 14px 34px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 14px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-size:19px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;color:var(--saffron)}
+.logo-sub{font-size:11px;letter-spacing:.16em;color:rgba(255,246,227,.6);margin-top:5px}
+.chip{background:rgba(255,246,227,.08);border:1.5px solid rgba(255,246,227,.18);border-radius:999px;padding:6px 11px;font-size:11.5px;letter-spacing:.06em;color:rgba(255,246,227,.8);white-space:nowrap}
+
+.hero{display:flex;gap:12px;align-items:flex-end;margin:6px 0 16px}
+.hero-art{width:120px;flex:0 0 120px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+.hero h1{font-size:29px;line-height:1.04;letter-spacing:-.03em;margin:0 0 8px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.hero .sub{font-size:14.5px;line-height:1.45;margin:0;color:#F0E4CC;opacity:.92}
+
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:17px 18px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;transition:transform .12s ease}
+.btn:active{transform:translateY(2px)}
+.btn.primary{background:var(--saffron);color:#2A1206;box-shadow:0 5px 0 var(--saffron2)}
+.btn.primary:active{box-shadow:0 2px 0 var(--saffron2)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,246,227,.26);box-shadow:none}
+.tiny{font-size:12px;text-align:center;color:rgba(255,246,227,.5);margin:13px 0 0}
+
+/* setup */
+.setup{background:rgba(255,246,227,.05);border:1.5px solid rgba(255,246,227,.14);border-radius:16px;padding:14px;margin-bottom:14px}
+.setup h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,227,.6);margin:0 0 10px;font-weight:800}
+.counts{display:flex;gap:8px;margin-bottom:14px}
+.count{flex:1;background:rgba(255,246,227,.06);border:1.5px solid rgba(255,246,227,.16);border-radius:12px;padding:11px 0;font-family:inherit;font-size:16px;font-weight:900;color:var(--cream);cursor:pointer}
+.count.on{background:var(--saffron);border-color:var(--saffron);color:#2A1206}
+.names{display:grid;gap:8px}
+.nameRow{display:flex;align-items:center;gap:9px}
+.av{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;place-items:center;font-weight:900;font-size:14px;color:#12201F}
+.nameRow input{flex:1;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,246,227,.18);border-radius:11px;padding:11px 12px;color:var(--cream);font-family:inherit;font-size:15px;font-weight:700}
+.nameRow input:focus{outline:none;border-color:var(--saffron)}
+
+/* host */
+.host{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.face{width:84px;flex:0 0 84px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.face.pop{transform:scale(1.06) rotate(-2deg)}
+.bubble{position:relative;flex:1;background:var(--cream);color:#12302F;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:14px;line-height:1.42;font-weight:600;min-height:44px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bubble:after{content:"";position:absolute;left:-7px;bottom:8px;width:0;height:0;border:7px solid transparent;border-right-color:var(--cream);border-left:0}
+
+/* handoff */
+.handoff{text-align:center;padding:24px 6px 8px}
+.handoff .who{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,246,227,.55)}
+.handoff h2{font-size:32px;line-height:1.08;letter-spacing:-.03em;margin:10px 0 6px}
+.handoff p{font-size:14.5px;color:rgba(255,246,227,.75);line-height:1.5;margin:0 auto 22px;max-width:32ch}
+.bigav{width:92px;height:92px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#12201F;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+
+/* lyric card */
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,227,.6);margin:2px 2px 9px}
+.meta .now{color:var(--saffron);font-weight:800}
+.timer{height:6px;background:rgba(255,246,227,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .1s linear}
+.timer.low i{background:linear-gradient(90deg,var(--pink),#C4232F)}
+
+.song{position:relative;background:linear-gradient(180deg,#FFFBF0,#F7E9CB);color:#1E2A28;border-radius:14px;padding:16px 16px 14px;box-shadow:0 9px 0 rgba(0,0,0,.28);margin-bottom:14px;overflow:hidden}
+.song:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(30,42,40,.055) 27px 28px);pointer-events:none}
+.song .src{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#8A6A2A;margin-bottom:10px}
+.song .src svg{width:14px;height:14px}
+.song .line{margin:0;font-family:"DejaVu Serif",Georgia,"Noto Serif Devanagari",serif;font-size:21px;line-height:1.42;font-weight:700;letter-spacing:-.01em;position:relative}
+.song .by{margin:11px 0 0;font-size:12px;font-weight:800;letter-spacing:.04em;color:#6B7B72}
+
+.letter{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.badge{width:66px;height:66px;flex:0 0 66px;border-radius:18px;background:var(--saffron);color:#2A1206;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 6px 0 var(--saffron2)}
+.letter .txt{font-size:14px;line-height:1.4;color:rgba(255,246,227,.8)}
+.letter .txt b{display:block;font-size:16px;color:var(--cream);margin-bottom:2px}
+
+.answer{display:flex;gap:8px;margin-bottom:10px}
+.answer input{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,246,227,.2);border-radius:14px;padding:15px 14px;color:var(--cream);font-family:inherit;font-size:16px;font-weight:700}
+.answer input::placeholder{color:rgba(255,246,227,.35)}
+.answer input:focus{outline:none;border-color:var(--saffron)}
+.answer button{flex:0 0 auto;border:none;border-radius:14px;padding:0 18px;background:var(--leaf);color:#04241A;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #146B45}
+.row2{display:flex;gap:8px}
+.row2 button{flex:1;border:1.5px solid rgba(255,246,227,.24);background:transparent;color:rgba(255,246,227,.85);border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.hintbox{font-size:13px;line-height:1.5;color:var(--gold);background:rgba(244,201,93,.1);border:1.5px solid rgba(244,201,93,.3);border-radius:12px;padding:11px 13px;margin-bottom:10px}
+
+/* result */
+.result{margin-top:14px}
+.rcard{background:var(--cream);color:#12302F;border-radius:14px;padding:15px;box-shadow:0 9px 0 rgba(0,0,0,.28)}
+.rcard .head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rcard .mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:900;flex:0 0 34px}
+.rcard .mark.good{background:var(--leaf);color:#04241A}
+.rcard .mark.bad{background:#E8452F;color:#fff}
+.rcard .mark.meh{background:var(--gold);color:#3A2A05}
+.rcard .ttl{font-size:16px;font-weight:900;letter-spacing:-.01em}
+.rcard .songname{font-size:14.5px;line-height:1.45;font-weight:700;margin:0}
+.rcard .songname b{color:#8A4B0F}
+.rcard .film{font-size:12.5px;color:#5E6F66;margin:5px 0 0}
+.judge{margin-top:12px;border-top:1px dashed rgba(18,48,47,.25);padding-top:12px}
+.judge p{font-size:13px;line-height:1.45;margin:0 0 10px;color:#3A4A44;font-weight:700}
+.judge .row2 button{border-color:rgba(18,48,47,.25);color:#12302F;font-weight:800}
+
+/* end */
+.endhead{text-align:center;margin:4px 0 16px}
+.endhead .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,246,227,.55)}
+.endhead h2{font-size:30px;line-height:1.08;letter-spacing:-.03em;margin:9px 0 0}
+.board{display:grid;gap:8px;margin-bottom:16px}
+.prow{display:flex;align-items:center;gap:11px;background:rgba(255,246,227,.06);border:1.5px solid rgba(255,246,227,.14);border-radius:14px;padding:12px 13px}
+.prow.first{background:rgba(255,138,43,.16);border-color:rgba(255,138,43,.5)}
+.prow .av{width:38px;height:38px;flex:0 0 38px;font-size:15px}
+.prow .nm{flex:1;font-size:15.5px;font-weight:800}
+.prow .nm small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,227,.5);font-weight:700;margin-top:3px}
+.prow .sc{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--saffron)}
+.hidden{display:none!important}
+.float{position:fixed;pointer-events:none;font-weight:900;font-size:26px;color:var(--leaf);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:floatUp .9s ease-out forwards;z-index:50}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-52px) scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .32s}
+
+@media (min-width:760px){
+  .app{width:100%;margin:0 auto;max-width:780px;padding:30px 22px 44px}
+  .hero h1{font-size:37px}
+  .hero-art{width:150px;flex-basis:150px}
+  .song .line{font-size:26px}
+  .face{width:96px;flex-basis:96px}
+  .bubble{font-size:15.5px}
+  .badge{width:76px;height:76px;flex-basis:76px;font-size:34px}
+  .handoff h2{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="logo"><span class="logo-main">Antakshari</span><span class="logo-sub">अंताक्षरी · दादी के साथ</span></div>
+    <div class="chip" id="topChip">2 khiladi</div>
+  </header>
+
+  <main id="viewIntro" class="view">
+    <div class="hero">
+      <div class="hero-art" id="heroFace"></div>
+      <div>
+        <h1>Dadi ne <em>harmonium</em> khol liya</h1>
+        <p class="sub">Dadi ek line gaati hain. Tumhe uske aakhri akshar se naya gaana bolna hai. Ek phone, poora ghar, ek hi chain.</p>
+      </div>
+    </div>
+    <div class="setup">
+      <h2>Kitne log khel rahe hain?</h2>
+      <div class="counts" id="counts"></div>
+      <div class="names" id="names"></div>
+    </div>
+    <button class="btn primary" id="startBtn">Gaana shuru karo →</button>
+    <p class="tiny">Gaana yaad nahi? Pass kar do, Dadi naraz nahi hongi. Shayad.</p>
+  </main>
+
+  <main id="viewHandoff" class="view hidden">
+    <div class="handoff">
+      <div class="who">Phone aage badhao</div>
+      <div class="bigav" id="handAv">A</div>
+      <h2 id="handName">Anu</h2>
+      <p>Phone <b id="handName2">Anu</b> ke haath me do. Baaki log chup rahenge — haan, aap log bhi.</p>
+      <button class="btn primary" id="handBtn">Main taiyaar hoon →</button>
+      <p class="tiny" id="handProg">Turn 1 of 6</p>
+    </div>
+  </main>
+
+  <main id="viewTurn" class="view hidden">
+    <div class="host">
+      <div class="face" id="face"></div>
+      <div class="bubble"><p id="bubbleText" style="margin:0"></p></div>
+    </div>
+    <div class="meta"><span class="now" id="turnName">Anu ki baari</span><span id="turnProg">1 / 6</span></div>
+    <div class="timer" id="timerWrap"><i id="timerBar"></i></div>
+    <div class="song">
+      <div class="src"><svg viewBox="0 0 24 24" fill="none" stroke="#8A6A2A" stroke-width="2"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg> Dadi gaati hain</div>
+      <p class="line" id="songLine"></p>
+      <p class="by" id="songBy"></p>
+    </div>
+    <div class="letter">
+      <div class="badge" id="letterBadge">M</div>
+      <div class="txt"><b id="letterTitle">Agla gaana "M" se</b>Tumhe koi bhi Hindi film gaana bolna hai jo is akshar se shuru ho.</div>
+    </div>
+    <div class="answer">
+      <input id="ansInput" type="text" placeholder="Gaane ka naam likho..." autocomplete="off" autocapitalize="words" spellcheck="false">
+      <button id="submitBtn" type="button">Bolo</button>
+    </div>
+    <div class="row2">
+      <button id="hintBtn" type="button">Hint (−5)</button>
+      <button id="passBtn" type="button">Pass</button>
+    </div>
+    <div class="hintbox hidden" id="hintBox"></div>
+    <div class="result hidden" id="result">
+      <div class="rcard">
+        <div class="head"><div class="mark good" id="rMark">✓</div><div class="ttl" id="rTitle">Sahi!</div></div>
+        <p class="songname" id="rSong"></p>
+        <p class="film" id="rFilm"></p>
+        <div class="judge hidden" id="judge">
+          <p>Ye gaana Dadi ki list me nahi hai. Ghar walon ka faisla kya hai?</p>
+          <div class="row2"><button id="judgeYes" type="button">Sahi tha ✓</button><button id="judgeNo" type="button">Nahi tha ✗</button></div>
+        </div>
+      </div>
+      <button class="btn primary" id="nextBtn" style="margin-top:12px">Aage →</button>
+    </div>
+  </main>
+
+  <main id="viewEnd" class="view hidden">
+    <div class="host">
+      <div class="face" id="endFace"></div>
+      <div class="bubble"><p id="endBubble" style="margin:0"></p></div>
+    </div>
+    <div class="endhead">
+      <div class="k">Antakshari khatam</div>
+      <h2 id="winLine">Anu jeeti!</h2>
+    </div>
+    <div class="board" id="board"></div>
+    <button class="btn primary" id="againBtn">Ek aur round</button>
+    <p class="tiny" id="endNote"></p>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------- Dadi ---------------- */
+  function faceSVG(mood){
+    var m = mood || "idle";
+    var browL = 'M39 43 q9 -3 15 0', browR = 'M66 43 q9 -3 15 0';
+    var eyes = '<circle cx="48" cy="53" r="3.2" fill="#2A1B14"/><circle cx="72" cy="53" r="3.2" fill="#2A1B14"/>';
+    var mouth = '<path d="M51 74 q9 5 18 0" stroke="#7A3B2A" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    if(m === "sing"){
+      browL = 'M39 40 q9 -5 15 -1'; browR = 'M66 39 q9 -4 15 1';
+      mouth = '<ellipse cx="60" cy="74" rx="7" ry="9" fill="#6B2A1E"/><ellipse cx="60" cy="79" rx="4" ry="3" fill="#C0574A"/>';
+    } else if(m === "laugh"){
+      browL = 'M39 39 q9 -5 15 -1'; browR = 'M66 38 q9 -4 15 1';
+      mouth = '<path d="M48 70 q12 16 24 0 z" fill="#6B2A1E"/>';
+      eyes = '<path d="M43 53 q5 -6 10 0" stroke="#2A1B14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M67 53 q5 -6 10 0" stroke="#2A1B14" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    } else if(m === "sad"){
+      browL = 'M39 38 q9 5 15 6'; browR = 'M66 44 q9 -1 15 -6';
+      mouth = '<path d="M52 77 q8 -6 16 0" stroke="#7A3B2A" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    } else if(m === "smug"){
+      browR = 'M66 37 q9 -5 15 -1';
+      mouth = '<path d="M51 74 q10 4 18 -3" stroke="#7A3B2A" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M8 120 C12 90 34 80 60 80 C86 80 108 90 112 120 Z" fill="#C4232F"/>' +
+      '<path d="M100 84 C110 92 112 106 111 120 L88 120 C89 106 94 92 100 84 Z" fill="#A81B26"/>' +'<path d="M103 84 C112 92 114 106 112 120" stroke="#F4C95D" stroke-width="2" fill="none"/>' +
+      '<path d="M52 80 h16 v12 a8 8 0 0 1 -16 0 z" fill="#C9946B"/>' +
+      '<ellipse cx="33" cy="55" rx="5.2" ry="6.6" fill="#E3B78F"/><ellipse cx="87" cy="55" rx="5.2" ry="6.6" fill="#E3B78F"/>' +
+      '<ellipse cx="60" cy="50" rx="26" ry="28" fill="#E3B78F"/>' +
+      '<path d="M33 48 C30 18 90 18 87 48 C86 32 76 26 60 26 C44 26 34 32 33 48 Z" fill="#D5CFC4"/>' +
+      '<circle cx="84" cy="22" r="9.5" fill="#D5CFC4"/><circle cx="84" cy="22" r="4.4" fill="#BDB6A9"/><path d="M35 44 q-2 12 2 18" stroke="#DED9D0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M85 44 q2 12 -2 18" stroke="#DED9D0" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="40" r="2.6" fill="#B23A2A"/>' +
+      '<path d="' + browL + '" stroke="#B0A99E" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + browR + '" stroke="#B0A99E" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="53" r="9.5" fill="none" stroke="#8A6A2A" stroke-width="2"/>' +
+      '<circle cx="72" cy="53" r="9.5" fill="none" stroke="#8A6A2A" stroke-width="2"/>' +
+      '<path d="M57.5 53 h5" stroke="#8A6A2A" stroke-width="2"/>' +
+      eyes +
+      '<path d="M60 58 q-2 6 1 6" stroke="#C9946B" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M52 66 q8 -4 16 0" stroke="#C9946B" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      mouth +
+      '<rect x="30" y="98" width="60" height="22" rx="3" fill="#7A4B23"/>' +
+      '<rect x="34" y="101" width="52" height="9" rx="1.5" fill="#FFF6E3"/>' +
+      '<path d="M40 101 v9 M46 101 v9 M52 101 v9 M58 101 v9 M64 101 v9 M70 101 v9 M76 101 v9" stroke="#3A2A18" stroke-width="1"/>' +
+      '</svg>';
+  }
+
+  /* ---------------- gaane ki lines (Dadi gaati hain) ---------------- */
+  var LINES = [
+    {line:"Hum tere bin ab reh nahi sakte", song:"Tum Hi Ho", film:"Aashiqui 2", end:"E"},
+    {line:"Tere bina zindagi se koi shikwa toh nahi", song:"Tere Bina Zindagi Se", film:"Aandhi", end:"I"},
+    {line:"Mere sapno ki rani kab aayegi tu", song:"Mere Sapno Ki Rani", film:"Aradhana", end:"U"},
+    {line:"Pehla nasha, pehla khumaar", song:"Pehla Nasha", film:"Jo Jeeta Wohi Sikandar", end:"R"},
+    {line:"Dil hai chhota sa, chhoti si aasha", song:"Dil Hai Chhota Sa", film:"Roja", end:"A"},
+    {line:"Kabhi kabhie mere dil mein khayal aata hai", song:"Kabhi Kabhie", film:"Kabhi Kabhie", end:"I"},
+    {line:"Kahin door jab din dhal jaye", song:"Kahin Door Jab Din Dhal Jaye", film:"Anand", end:"E"},
+    {line:"Lag ja gale ki phir ye haseen raat ho na ho", song:"Lag Ja Gale", film:"Woh Kaun Thi", end:"O"},
+    {line:"Honthon se chhoo lo tum, mera geet amar kar do", song:"Honthon Se Chhoo Lo Tum", film:"Prem Geet", end:"O"},
+    {line:"Hai apna dil toh awara, na jaane kis pe aayega", song:"Hai Apna Dil Toh Awara", film:"Solva Saal", end:"A"},
+    {line:"Gaata rahe mera dil, tu hi meri manzil", song:"Gaata Rahe Mera Dil", film:"Guide", end:"L"},
+    {line:"Gulabi aankhen jo teri dekhi, sharabi ye dil ho gaya", song:"Gulabi Aankhen", film:"The Train", end:"A"},
+    {line:"Pyaar hua ikrar hua hai, pyaar se phir kyun darta hai dil", song:"Pyaar Hua Ikrar Hua", film:"Shree 420", end:"L"},
+    {line:"Mera joota hai japani, ye patloon englishtani", song:"Mera Joota Hai Japani", film:"Shree 420", end:"I"},
+    {line:"Sawan ka mahina, pawan kare shor", song:"Sawan Ka Mahina", film:"Milan", end:"R"},
+    {line:"Roop tera mastana, pyar mera deewana", song:"Roop Tera Mastana", film:"Aradhana", end:"A"},
+    {line:"Chaudhvin ka chand ho ya aftab ho", song:"Chaudhvin Ka Chand Ho", film:"Chaudhvin Ka Chand", end:"O"},
+    {line:"Aaj mausam bada beimaan hai", song:"Aaj Mausam Bada Beimaan Hai", film:"Loafer", end:"I"},
+    {line:"Aane wala pal jaane wala hai", song:"Aane Wala Pal", film:"Golmaal", end:"I"},
+    {line:"Ek ladki ko dekha toh aisa laga", song:"Ek Ladki Ko Dekha", film:"1942 A Love Story", end:"A"},
+    {line:"Yeh shaam mastani, madhosh kiye jaaye", song:"Yeh Shaam Mastani", film:"Kati Patang", end:"E"},
+    {line:"Ye dosti hum nahi todenge", song:"Ye Dosti", film:"Sholay", end:"E"},
+    {line:"Kuch toh log kahenge, logon ka kaam hai kehna", song:"Kuch Toh Log Kahenge", film:"Amar Prem", end:"A"},
+    {line:"Chingari koi bhadke, toh saawan use bujhaye", song:"Chingari Koi Bhadke", film:"Amar Prem", end:"E"},
+    {line:"Hawa hawai, ye hawa hawai", song:"Hawa Hawai", film:"Mr. India", end:"I"},
+    {line:"Jai jai shiv shankar, kaanta laga", song:"Jai Jai Shiv Shankar", film:"Aap Ki Kasam", end:"A"},
+    {line:"Joote de do, paise le lo", song:"Joote De Do Paise Le Lo", film:"Hum Aapke Hain Koun", end:"O"},
+    {line:"Chura ke dil mera goriya chali", song:"Chura Ke Dil Mera", film:"Main Khiladi Tu Anari", end:"I"},
+    {line:"Jaane kahan gaye woh din", song:"Jaane Kahan Gaye Woh Din", film:"Mera Naam Joker", end:"N"},
+    {line:"Dum maaro dum, mit jaaye gham", song:"Dum Maaro Dum", film:"Hare Rama Hare Krishna", end:"M"},
+    {line:"Om shanti om", song:"Om Shanti Om", film:"Om Shanti Om", end:"M"},
+    {line:"O mere dil ke chain, chain aaye mere dil ko dua kijiye", song:"O Mere Dil Ke Chain", film:"Mere Jeevan Saathi", end:"E"},
+    {line:"Rimjhim gire sawan, sulagh sulagh jaaye mann", song:"Rimjhim Gire Sawan", film:"Manzil", end:"N"},
+    {line:"Likhe jo khat tujhe, woh teri yaad mein", song:"Likhe Jo Khat Tujhe", film:"Kanyadaan", end:"N"},
+    {line:"Abhi na jao chhod kar, ki dil abhi bhara nahi", song:"Abhi Na Jao Chhod Kar", film:"Hum Dono", end:"I"},
+    {line:"Itna na mujhse tu pyar badha", song:"Itna Na Mujhse Tu Pyar Badha", film:"Chhaya", end:"A"},
+    {line:"Bade achhe lagte hain", song:"Bade Achhe Lagte Hain", film:"Balika Badhu", end:"N"},
+    {line:"Bheegi bheegi raaton mein", song:"Bheegi Bheegi Raaton Mein", film:"Ajnabee", end:"N"},
+    {line:"Udja kale kawa, udja", song:"Udja Kale Kawa", film:"Gadar", end:"A"},
+    {line:"Sooraj dooba hain yaaron", song:"Sooraj Dooba Hain", film:"Roy", end:"N"},
+    {line:"Kesariya tera ishq hai piya", song:"Kesariya", film:"Brahmastra", end:"A"},
+    {line:"Tujhe dekha toh ye jaana sanam", song:"Tujhe Dekha Toh", film:"Dilwale Dulhania Le Jayenge", end:"M"},
+    {line:"Raat akeli hai, bujh gaye diye", song:"Raat Akeli Hai", film:"Jewel Thief", end:"E"},
+    {line:"Ghar se nikalte hi, kuch door chalte hi", song:"Ghar Se Nikalte Hi", film:"Papa Kehte Hain", end:"I"},
+    {line:"Papa kehte hain bada naam karega", song:"Papa Kehte Hain", film:"Qayamat Se Qayamat Tak", end:"A"}
+  ];
+
+  /* ---------------- jawab ki list ---------------- */
+  var JUDGE = [
+    ["Ajeeb Dastan Hai Yeh","Dil Apna Aur Preet Parai"],["Abhi Na Jao Chhod Kar","Hum Dono"],
+    ["Ae Mere Humsafar","Qayamat Se Qayamat Tak"],["Achha Ji Main Haari","Kala Pani"],
+    ["Aane Wala Pal","Golmaal"],["Aaj Mausam Bada Beimaan Hai","Loafer"],
+    ["Aaj Ki Raat","Don"],["Andekha Anjaana","Anjaana Anjaani"],
+    ["Baharon Phool Barsao","Suraj"],["Bindiya Chamkegi","Do Raaste"],
+    ["Bheegi Bheegi Raaton Mein","Ajnabee"],["Bade Achhe Lagte Hain","Balika Badhu"],
+    ["Bekhudi Mein Sanam","Haseena Maan Jayegi"],
+    ["Chaudhvin Ka Chand Ho","Chaudhvin Ka Chand"],["Chal Chaiyya Chaiyya","Dil Se"],
+    ["Chura Ke Dil Mera","Main Khiladi Tu Anari"],["Chingari Koi Bhadke","Amar Prem"],
+    ["Chal Mere Bhai","Naseeb"],
+    ["Dil Hai Chhota Sa","Roja"],["Dil Deewana","Maine Pyar Kiya"],
+    ["Deewana Hua Badal","Kashmir Ki Kali"],["Dil Kya Kare","Julie"],
+    ["Dum Maaro Dum","Hare Rama Hare Krishna"],
+    ["Ek Ladki Ko Dekha","1942 A Love Story"],["Ek Do Teen","Tezaab"],
+    ["Ek Ajnabee Haseena Se","Ajanabee"],["Ehsaan Tera Hoga Mujh Par","Junglee"],
+    ["Gaata Rahe Mera Dil","Guide"],["Gulabi Aankhen","The Train"],
+    ["Ghar Se Nikalte Hi","Papa Kehte Hain"],["Gumnaam Hai Koi","Gumnaam"],
+    ["Hawa Hawai","Mr. India"],["Humein Tumse Pyar Kitna","Kudrat"],
+    ["Honthon Se Chhoo Lo Tum","Prem Geet"],["Hai Apna Dil Toh Awara","Solva Saal"],
+    ["Itna Na Mujhse Tu Pyar Badha","Chhaya"],["Ishq Bina","Taal"],
+    ["In Aankhon Ki Masti","Umrao Jaan"],
+    ["Jab Pyar Kisi Se Hota Hai","Jab Pyar Kisi Se Hota Hai"],["Jaane Kahan Gaye Woh Din","Mera Naam Joker"],
+    ["Jai Jai Shiv Shankar","Aap Ki Kasam"],["Joote De Do Paise Le Lo","Hum Aapke Hain Koun"],
+    ["Kabhi Kabhie Mere Dil Mein","Kabhi Kabhie"],["Kahin Door Jab Din Dhal Jaye","Anand"],
+    ["Kuch Toh Log Kahenge","Amar Prem"],["Kal Ho Naa Ho","Kal Ho Naa Ho"],
+    ["Kajra Re","Bunty Aur Babli"],["Kesariya","Brahmastra"],
+    ["Lag Ja Gale","Woh Kaun Thi"],["Likhe Jo Khat Tujhe","Kanyadaan"],
+    ["Luka Chuppi","Rang De Basanti"],
+    ["Mere Sapno Ki Rani","Aradhana"],["Mera Joota Hai Japani","Shree 420"],
+    ["Mere Mehboob Qayamat Hogi","Mr. X in Bombay"],["Masakali","Delhi-6"],
+    ["Main Agar Kahoon","Om Shanti Om"],["Mujhse Shaadi Karogi","Mujhse Shaadi Karogi"],
+    ["Neele Neele Ambar Par","Kalaakaar"],["Na Jaane Mere Dil Ko Kya Ho Gaya","Dil To Pagal Hai"],
+    ["Nazar Jo Teri Lagi","Andhadhun"],
+    ["O Haseena Zulfon Wali","Teesri Manzil"],["Om Shanti Om","Om Shanti Om"],
+    ["O Re Piya","Aaja Nachle"],["O Mere Dil Ke Chain","Mere Jeevan Saathi"],
+    ["Pyaar Hua Ikrar Hua","Shree 420"],["Pehla Nasha","Jo Jeeta Wohi Sikandar"],
+    ["Papa Kehte Hain","Qayamat Se Qayamat Tak"],["Pal Pal Dil Ke Paas","Blackmail"],
+    ["Pee Loon","Once Upon a Time in Mumbaai"],
+    ["Rimjhim Gire Sawan","Manzil"],["Roop Tera Mastana","Aradhana"],
+    ["Raat Akeli Hai","Jewel Thief"],["Roja Janeman","Roja"],
+    ["Sawan Ka Mahina","Milan"],["Sach Keh Raha Hai","Rehnaa Hai Terre Dil Mein"],
+    ["Sooraj Dooba Hain","Roy"],["Sun Saathiya","ABCD 2"],
+    ["Tum Hi Ho","Aashiqui 2"],["Tere Bina Zindagi Se","Aandhi"],
+    ["Tu Hi Re","Bombay"],["Tujhe Dekha Toh","Dilwale Dulhania Le Jayenge"],
+    ["Tere Mast Mast Do Nain","Dabangg"],["Tera Ban Jaunga","Kabir Singh"],
+    ["Udja Kale Kawa","Gadar"],["Uthe Sabke Kadam","Baton Baton Mein"],
+    ["Udi Udi Jaye","Raees"],
+    ["Ye Dosti","Sholay"],["Ye Raatein Ye Mausam","Dilli Ka Thug"],
+    ["Yeh Shaam Mastani","Kati Patang"],["Ye Jo Des Hai Tera","Swades"],
+    ["Yeh Duniya Yeh Mehfil","Heer Ranjha"],["Yun Hi Chala Chal","Swades"]
+  ].map(function(p){ return {t:p[0], f:p[1], s:p[0].charAt(0).toUpperCase()}; });
+
+  var COLORS = ["#FFB627","#2BB673","#FF5E7A","#6AC8F0","#C9A0FF","#F4C95D"];
+  var DADI_LINES = [
+    "Chalo, main shuru karti hoon. Dhyan se suno — aakhri akshar pakadna hai.",
+    "Antakshari me jaldi bolna padta hai. Sochne ka time sirf gaane me hota hai.",
+    "Gaana yaad nahi aa raha? Ghar walon se poochho. Bas dheere, Dadi sun rahi hain."
+  ];
+
+  var state = {players:[], turn:0, total:6, pool:[], current:null, required:"", timer:null, left:30,
+               answered:false, chainLetter:null, pendingAnswer:""};
+
+  /* ---------------- helpers ---------------- */
+  function norm(s){
+    return String(s||"").toLowerCase()
+      .replace(/[^a-z0-9 ]+/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+  function loose(s){
+    return norm(s)
+      .replace(/([aeiou])\1+/g,"$1")
+      .replace(/w/g,"v").replace(/z/g,"j")
+      .replace(/ph/g,"f").replace(/th/g,"t")
+      .replace(/y$/,"i");
+  }
+  function lev(a,b){
+    var m=a.length,n=b.length,i,j,prev,cur;
+    if(!m) return n; if(!n) return m;
+    prev=[]; for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur=[i];
+      for(j=1;j<=n;j++){
+        cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+      }
+      prev=cur;
+    }
+    return prev[n];
+  }
+  function matchSong(input){
+    var a = loose(input);
+    if(a.length < 3) return null;
+    var best = null, bestD = 99;
+    for(var i=0;i<JUDGE.length;i++){
+      var b = loose(JUDGE[i].t);
+      var ok = false, d = 99;
+      if(a === b){ ok = true; d = 0; }
+      else if(b.indexOf(a) === 0 && a.length >= 4){ ok = true; d = b.length - a.length; }
+      else if(a.indexOf(b) === 0 && b.length >= 6){ ok = true; d = a.length - b.length; }
+      else { d = lev(a,b); if(d <= Math.max(2, Math.floor(b.length*0.18))) ok = true; }
+      if(ok && d < bestD){ bestD = d; best = JUDGE[i]; }
+    }
+    return best;
+  }
+  function lastLetter(title){
+    var s = norm(title).replace(/[^a-z]/g,"");
+    return (s.slice(-1) || "").toUpperCase();
+  }
+
+  /* ---------------- sound ---------------- */
+  var actx=null;
+  function tone(f,dur,type,gain){
+    try{
+      if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+      var o=actx.createOscillator(),g=actx.createGain();
+      o.type=type||"sine"; o.frequency.value=f; g.gain.value=gain||0.05;
+      o.connect(g); g.connect(actx.destination);
+      var now=actx.currentTime;
+      g.gain.exponentialRampToValueAtTime(0.0008, now+dur);
+      o.start(now); o.stop(now+dur);
+    }catch(e){}
+  }
+  function sfxGood(){ tone(523,.12,"sine",.06); setTimeout(function(){tone(659,.12,"sine",.06);},100); setTimeout(function(){tone(784,.2,"sine",.06);},200); }
+  function sfxBad(){ tone(174,.25,"triangle",.05); }
+
+  var typeTimer=null, faceEl=null;
+  function setFace(mood){
+    var el = faceEl || $("face");
+    if(!el) return;
+    el.innerHTML = faceSVG(mood);
+    el.classList.add("pop");
+    setTimeout(function(){ el.classList.remove("pop"); },190);
+  }
+  function say(text,mood,target){
+    var b = target || $("bubbleText");
+    setFace(mood||"idle");
+    if(typeTimer) clearInterval(typeTimer);
+    b.textContent="";
+    var i=0;
+    typeTimer=setInterval(function(){
+      i+=2; b.textContent=text.slice(0,i);
+      if(i>=text.length){ clearInterval(typeTimer); typeTimer=null; }
+    },12);
+  }
+  function show(id){ ["viewIntro","viewHandoff","viewTurn","viewEnd"].forEach(function(v){ $(v).classList.toggle("hidden", v!==id); }); }
+
+  /* ---------------- setup ---------------- */
+  var count = 2;
+  var defaultNames = ["Anu","Rohit","Meera","Chintu","Papa","Mummy"];
+  function renderSetup(){
+    var c = $("counts");
+    c.innerHTML="";
+    [2,3,4,5,6].forEach(function(n){
+      var b=document.createElement("button");
+      b.type="button"; b.className="count"+(n===count?" on":""); b.textContent=n;
+      b.addEventListener("click", function(){ count=n; renderSetup(); });
+      c.appendChild(b);
+    });
+    var box=$("names");
+    box.innerHTML="";
+    for(var i=0;i<count;i++){
+      var row=document.createElement("div"); row.className="nameRow";
+      var av=document.createElement("div"); av.className="av"; av.style.background=COLORS[i%COLORS.length];
+      av.textContent=(defaultNames[i]||("P"+(i+1))).charAt(0).toUpperCase();
+      var inp=document.createElement("input");
+      inp.type="text"; inp.value=defaultNames[i]||("Player "+(i+1)); inp.maxLength=14;
+      inp.setAttribute("aria-label","Khiladi "+(i+1)+" ka naam");
+      inp.addEventListener("input", function(){ av.textContent=(this.value||"?").charAt(0).toUpperCase(); });
+      row.appendChild(av); row.appendChild(inp); box.appendChild(row);
+    }
+    $("topChip").textContent = count + " khiladi";
+  }
+
+  function start(){
+    var inputs = $("names").querySelectorAll("input");
+    state.players = Array.prototype.map.call(inputs, function(inp,i){
+      return {name:(inp.value||"").trim()||("Player "+(i+1)), score:0, streak:0, right:0, color:COLORS[i%COLORS.length]};
+    });
+    state.turn = 0;
+    state.total = Math.max(6, state.players.length*2);
+    state.pool = [];
+    state.chainLetter = null;
+    $("topChip").textContent = state.players.length + " khiladi";
+    handoff();
+  }
+
+  function handoff(){
+    if(state.turn >= state.total){ end(); return; }
+    var p = state.players[state.turn % state.players.length];
+    show("viewHandoff");
+    var av = $("handAv");
+    av.textContent = p.name.charAt(0).toUpperCase();
+    av.style.background = p.color;
+    $("handName").textContent = p.name;
+    $("handName2").textContent = p.name;
+    $("handProg").textContent = "Turn " + (state.turn+1) + " of " + state.total;
+  }
+
+  function nextLine(preferredLetter){
+    if(!state.pool.length){
+      state.pool = LINES.slice();
+      for(var i=state.pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.pool[i]; state.pool[i]=state.pool[j]; state.pool[j]=t; }
+    }
+    var idx = -1;
+    if(preferredLetter){
+      for(var k=0;k<state.pool.length;k++){ if(state.pool[k].end === preferredLetter){ idx = k; break; } }
+    }
+    var chained = idx >= 0;
+    if(!chained) idx = 0;
+    var pick = state.pool.splice(idx,1)[0];
+    return {pick:pick, chained:chained};
+  }
+
+  function beginTurn(chainedLetter){
+    var p = state.players[state.turn % state.players.length];
+    var got = nextLine(chainedLetter);
+    state.current = got.pick;
+    state.required = got.pick.end;
+    state.answered = false;
+    faceEl = $("face");
+    show("viewTurn");
+    $("turnName").textContent = p.name + " ki baari";
+    $("turnProg").textContent = (state.turn+1) + " / " + state.total;
+    $("songLine").textContent = "\u201C" + got.pick.line + "\u201D";
+    $("songBy").textContent = "— Dadi ne gaaya: " + got.pick.song + " (" + got.pick.film + ")";
+    $("letterBadge").textContent = state.required;
+    $("letterTitle").textContent = "Agla gaana \u201C" + state.required + "\u201D se";
+    $("ansInput").value = "";
+    $("hintBox").classList.add("hidden");
+    $("result").classList.add("hidden");
+    $("judge").classList.add("hidden");
+    $("submitBtn").disabled = false;
+    $("hintBtn").disabled = false;
+    $("passBtn").disabled = false;
+    document.querySelector(".answer").classList.remove("hidden");
+    document.querySelector(".row2").classList.remove("hidden");
+    var intro = got.chained
+      ? "Pichhla gaana \u201C" + chainedLetter + "\u201D pe khatam hua tha, aur Dadi ne bhi wahi akshar pakda. Ab is line ka aakhri akshar \u201C" + state.required + "\u201D — isse shuru karo."
+      : DADI_LINES[state.turn % DADI_LINES.length];
+    say(intro, "sing");
+    startTimer();
+  }
+
+  function startTimer(){
+    state.left = 30;
+    $("timerBar").style.width = "100%";
+    $("timerWrap").classList.remove("low");
+    if(state.timer) clearInterval(state.timer);
+    state.timer = setInterval(function(){
+      state.left -= 0.1;
+      if(state.left <= 0){ clearInterval(state.timer); state.timer = null; timeUp(); return; }
+      $("timerBar").style.width = Math.max(0,(state.left/30*100)) + "%";
+      if(state.left <= 8) $("timerWrap").classList.add("low");
+    },100);
+  }
+  function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer = null; } }
+  function currentPlayer(){ return state.players[state.turn % state.players.length]; }
+
+  function exampleSong(letter){
+    var opts = JUDGE.filter(function(j){ return j.s === letter; });
+    if(!opts.length) return "\u201C" + letter + "\u201D se koi bhi purana gaana";
+    var j = opts[Math.floor(Math.random()*opts.length)];
+    return "\u201C" + j.t + "\u201D (" + j.f + ")";
+  }
+
+  function timeUp(){
+    if(state.answered) return;
+    state.answered = true;
+    state.chainLetter = null;
+    var p = currentPlayer();
+    p.streak = 0;
+    sfxBad();
+    say("Time up! " + p.name + ", gaana yaad nahi aaya? Dadi ko bura laga.", "sad");
+    $("rMark").className = "mark meh"; $("rMark").textContent = "0";
+    $("rTitle").textContent = "Time up";
+    $("rSong").textContent = "Koi jawab nahi aaya.";
+    $("rFilm").textContent = "Ek example: " + exampleSong(state.required);
+    $("judge").classList.add("hidden");
+    finishTurnUI();
+  }
+
+  function submit(){
+    if(state.answered) return;
+    var val = $("ansInput").value.trim();
+    if(val.length < 3){
+      $("ansInput").classList.add("shake");
+      setTimeout(function(){ $("ansInput").classList.remove("shake"); },340);
+      return;
+    }
+    state.answered = true;
+    state.pendingAnswer = val;
+    stopTimer();
+    var p = currentPlayer();
+    var m = matchSong(val);
+    if(m && m.s === state.required){
+      award(p, 10 + Math.min(10, p.streak*2), m);
+    } else if(m && m.s !== state.required){
+      p.streak = 0;
+      state.chainLetter = null;
+      sfxBad();
+      say("Arre, \u201C" + m.t + "\u201D toh \u201C" + m.s + "\u201D se hai. Humein \u201C" + state.required + "\u201D se chahiye tha.", "sad");
+      $("rMark").className = "mark bad"; $("rMark").textContent = "✗";
+      $("rTitle").textContent = "Galat akshar";
+      $("rSong").textContent = "Tumne diya: \u201C" + val + "\u201D — wo \u201C" + m.s + "\u201D se hai.";
+      $("rFilm").textContent = "Chahiye tha \u201C" + state.required + "\u201D se. Jaise " + exampleSong(state.required);
+      $("judge").classList.add("hidden");
+      finishTurnUI();
+    } else {
+      sfxBad();
+      $("rMark").className = "mark meh"; $("rMark").textContent = "?";
+      $("rTitle").textContent = "Ghar walon ka faisla";
+      $("rSong").textContent = "Tumne diya: \u201C" + val + "\u201D";
+      $("rFilm").textContent = "Ye gaana Dadi ki list me nahi mila. Agar sahi hai to ghar wale haan bolenge.";
+      $("judge").classList.remove("hidden");
+      $("result").classList.remove("hidden");
+      $("submitBtn").disabled = true;
+      $("hintBtn").disabled = true;
+      $("passBtn").disabled = true;
+      say("Hmm, ye gaana mujhe nahi pata. Ghar wale batao — sahi hai ya nahi?", "smug");
+    }
+  }
+
+  function award(p, pts, m){
+    p.score += pts; p.streak++; p.right++;
+    sfxGood();
+    state.chainLetter = lastLetter(m.t);
+    say("Waah! \u201C" + m.t + "\u201D. " + (p.streak > 1 ? p.streak + " lagatar sahi — Dadi khush hain." : "Bilkul sahi gaana."), "laugh");
+    $("rMark").className = "mark good"; $("rMark").textContent = "✓";
+    $("rTitle").textContent = "Sahi jawab! +" + pts;
+    $("rSong").textContent = "\u201C" + m.t + "\u201D";
+    $("rFilm").textContent = m.f + " · aakhri akshar \u201C" + state.chainLetter + "\u201D — agla gaana isse shuru hoga.";
+    $("judge").classList.add("hidden");
+    finishTurnUI();
+  }
+
+  function finishTurnUI(){
+    $("result").classList.remove("hidden");
+    document.querySelector(".answer").classList.add("hidden");
+    document.querySelector(".row2").classList.add("hidden");
+    $("submitBtn").disabled = true;
+    $("hintBtn").disabled = true;
+    $("passBtn").disabled = true;
+    $("nextBtn").textContent = (state.turn+1 >= state.total) ? "Result dekho →" : "Agle khiladi ko phone do →";
+    setTimeout(function(){ $("result").scrollIntoView({behavior:"smooth", block:"nearest"}); },120);
+  }
+
+  function judgeDecision(ok){
+    var p = currentPlayer();
+    $("judge").classList.add("hidden");
+    if(ok){
+      var ll = lastLetter(state.pendingAnswer);
+      state.chainLetter = ll;
+      var pts = 10 + Math.min(10, p.streak*2);
+      p.score += pts; p.streak++; p.right++;
+      sfxGood();
+      say("Achha, ghar walon ne haan bol diya. Toh \u201C" + state.pendingAnswer + "\u201D sahi hai. Aakhri akshar \u201C" + ll + "\u201D.", "laugh");
+      $("rMark").className = "mark good"; $("rMark").textContent = "✓";
+      $("rTitle").textContent = "Ghar walon ne maan liya! +" + pts;
+      $("rSong").textContent = "\u201C" + state.pendingAnswer + "\u201D";
+      $("rFilm").textContent = "Aakhri akshar \u201C" + ll + "\u201D — agla gaana isse shuru hoga.";
+    } else {
+      p.streak = 0;
+      state.chainLetter = null;
+      sfxBad();
+      $("rMark").className = "mark bad"; $("rMark").textContent = "✗";
+      $("rTitle").textContent = "Ghar walon ne reject kar diya";
+      $("rFilm").textContent = "Chalo, ek example: " + exampleSong(state.required);
+      say("Theek hai, ghar walon ne mana kar diya. Agli baar pakka gaana.", "sad");
+    }
+    finishTurnUI();
+  }
+
+  function hint(){
+    if(state.answered) return;
+    var opts = JUDGE.filter(function(j){ return j.s === state.required; });
+    if(!opts.length) return;
+    var picks = [];
+    while(picks.length < 2 && opts.length){
+      picks.push(opts.splice(Math.floor(Math.random()*opts.length),1)[0]);
+    }
+    var p = currentPlayer();
+    p.score = Math.max(0, p.score - 5);
+    $("hintBox").textContent = "Try karo: \u201C" + picks[0].t + "\u201D (" + picks[0].f + ")" + (picks[1] ? " ya \u201C" + picks[1].t + "\u201D (" + picks[1].f + ")" : "") + ". 5 point kat gaye.";
+    $("hintBox").classList.remove("hidden");
+    $("hintBtn").disabled = true;
+  }
+
+  function pass(){
+    if(state.answered) return;
+    state.answered = true;
+    stopTimer();
+    state.chainLetter = null;
+    var p = currentPlayer(); p.streak = 0;
+    say("Koi baat nahi. " + p.name + " ne pass kiya. Dadi ek gaana sunati hain: " + exampleSong(state.required), "sing");
+    $("rMark").className = "mark meh"; $("rMark").textContent = "–";
+    $("rTitle").textContent = "Pass";
+    $("rSong").textContent = "Point nahi mile, par ghar ka mahaul bana raha.";
+    $("rFilm").textContent = "Example: " + exampleSong(state.required);
+    $("judge").classList.add("hidden");
+    finishTurnUI();
+  }
+
+  function next(){
+    state.turn++;
+    if(state.turn >= state.total){ end(); return; }
+    handoff();
+  }
+
+  function end(){
+    show("viewEnd");
+    faceEl = $("endFace");
+    var sorted = state.players.slice().sort(function(a,b){ return b.score - a.score; });
+    var top = sorted[0];
+    var tie = sorted.filter(function(p){ return p.score === top.score; });
+    var board = $("board");
+    board.innerHTML = "";
+    sorted.forEach(function(p,i){
+      var row=document.createElement("div"); row.className="prow"+(i===0?" first":"");
+      var av=document.createElement("div"); av.className="av"; av.style.background=p.color;
+      av.textContent=p.name.charAt(0).toUpperCase();
+      var nm=document.createElement("div"); nm.className="nm";
+      nm.textContent=p.name;
+      var sm=document.createElement("small"); sm.textContent=p.right+" sahi gaane";
+      nm.appendChild(sm);
+      var sc=document.createElement("div"); sc.className="sc"; sc.textContent=p.score;
+      row.appendChild(av); row.appendChild(nm); row.appendChild(sc);
+      board.appendChild(row);
+    });
+    $("winLine").textContent = tie.length > 1
+      ? tie.map(function(p){ return p.name; }).join(" aur ") + " barabar!"
+      : top.name + " jeeta!";
+    say(tie.length > 1
+      ? "Dono barabar gaaye. Matlab ghar me do sur achhe hain. Harmonium kisi ko nahi milega."
+      : top.name + " ne sabko hara diya. Dadi kehti hain: isse agle function me mic do.", "laugh", $("endBubble"));
+    $("endNote").textContent = "Ek phone, ek chain. Agli baar Dadi se mushkil gaana maango.";
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("handBtn").addEventListener("click", function(){
+    var chained = state.chainLetter || null;
+    state.chainLetter = null;
+    beginTurn(chained);
+  });
+  $("submitBtn").addEventListener("click", submit);
+  $("ansInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submit(); } });
+  $("hintBtn").addEventListener("click", hint);
+  $("passBtn").addEventListener("click", pass);
+  $("judgeYes").addEventListener("click", function(){ judgeDecision(true); });
+  $("judgeNo").addEventListener("click", function(){ judgeDecision(false); });
+  $("nextBtn").addEventListener("click", next);
+  $("againBtn").addEventListener("click", function(){ show("viewIntro"); faceEl=null; renderSetup(); });
+  $("heroFace").innerHTML = faceSVG("sing");
+
+  renderSetup();
+  window.__game = {state: state, LINES: LINES, JUDGE: JUDGE, matchSong: matchSong, lastLetter: lastLetter};
+})();
+</script>
+</body>
+</html>

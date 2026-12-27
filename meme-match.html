@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A0F2B">
+<meta name="description" content="Meme Match — desi situation dekho, sahi punchline chuno, Bittu ko harao.">
+<title>Meme Match — Bittu vs Tum</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A0F2B'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%23E7B183'/%3E%3Cpath d='M15 30c0-13 34-13 34 0 0-9-8-13-17-13s-17 4-17 13z' fill='%23241826'/%3E%3Ccircle cx='26' cy='34' r='2.6' fill='%23241826'/%3E%3Ccircle cx='38' cy='34' r='2.6' fill='%23241826'/%3E%3Cpath d='M25 42q7 6 14 0' stroke='%23241826' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --ink:#1A0F2B; --ink2:#2A1440; --ink3:#3B1E57;
+  --cream:#FFF4E2; --cream2:#F6E6CC;
+  --marigold:#FFB627; --pink:#FF4D7D; --teal:#2BD1B0; --red:#E8452F;
+  --line:#160B24;
+}
+body{
+  background:
+    radial-gradient(120% 80% at 15% -5%, #4A1D6B 0%, rgba(74,29,107,0) 55%),
+    radial-gradient(90% 60% at 100% 100%, #6B1B44 0%, rgba(107,27,68,0) 60%),
+    var(--ink);
+  color:var(--cream);
+  font-family:"DejaVu Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:620px;margin:0 auto;padding:14px 14px 34px}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 14px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-size:19px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.logo-sub{font-size:11px;letter-spacing:.14em;color:var(--marigold);margin-top:4px}
+.chips{display:flex;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,244,226,.08);border:1.5px solid rgba(255,244,226,.16);border-radius:999px;padding:5px 10px;font-size:12px}
+.chip .lbl{opacity:.75}
+.chip b{font-size:14px;font-variant-numeric:tabular-nums}
+.chip.him{background:rgba(255,77,125,.14);border-color:rgba(255,77,125,.4)}
+.chip.you{background:rgba(43,209,176,.14);border-color:rgba(43,209,176,.42)}
+
+/* ---------- intro ---------- */
+.hero{display:flex;gap:12px;align-items:flex-end;margin:6px 0 16px}
+.hero-art{width:112px;flex:0 0 112px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.hero h1{font-size:29px;line-height:1.06;letter-spacing:-.03em;margin:0 0 8px;font-weight:900}
+.hero .sub{font-size:14.5px;line-height:1.45;margin:0;color:#E8D9F2;opacity:.92}
+.rules{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.rules li{background:rgba(255,244,226,.06);border:1.5px solid rgba(255,244,226,.12);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.4}
+.rules b{color:var(--marigold)}
+
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:17px 18px;font-size:17px;font-weight:900;font-family:inherit;letter-spacing:-.01em;cursor:pointer;transition:transform .12s ease, filter .12s ease}
+.btn:active{transform:translateY(2px) scale(.995)}
+.btn.primary{background:var(--marigold);color:#2A1440;box-shadow:0 5px 0 #B87B0C}
+.btn.primary:active{box-shadow:0 2px 0 #B87B0C}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,244,226,.28);box-shadow:none;margin-top:10px}
+.tiny{font-size:12px;text-align:center;color:rgba(255,244,226,.55);margin:14px 0 0}
+
+/* ---------- host ---------- */
+.host{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.face{width:82px;flex:0 0 82px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.face.pop{transform:scale(1.07) rotate(-2deg)}
+.bubble{position:relative;flex:1;background:var(--cream);color:#2A1440;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:14px;line-height:1.4;font-weight:600;min-height:44px;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.bubble:after{content:"";position:absolute;left:-7px;bottom:6px;width:0;height:0;border:7px solid transparent;border-right-color:var(--cream);border-left:0}
+
+/* ---------- meta + timer ---------- */
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,244,226,.65);margin:2px 2px 7px}
+.streak{color:var(--marigold);font-weight:800;letter-spacing:.04em}
+.timer{height:6px;background:rgba(255,244,226,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--marigold));border-radius:99px;transition:width .1s linear}
+.timer.low i{background:linear-gradient(90deg,var(--red),var(--pink))}
+
+/* ---------- situation card ---------- */
+.situation{background:var(--cream);color:#1A0F2B;border:3px solid var(--line);border-radius:8px;padding:15px 16px 17px;box-shadow:7px 7px 0 rgba(0,0,0,.35);margin-bottom:16px;position:relative}
+.situation .tag{display:inline-block;font-size:10.5px;letter-spacing:.18em;font-weight:900;background:#1A0F2B;color:var(--marigold);padding:4px 8px;border-radius:5px;margin-bottom:10px}
+.situation p{margin:0;font-size:19px;line-height:1.34;font-weight:800;letter-spacing:-.015em}
+
+/* ---------- options ---------- */
+.opts{display:grid;gap:9px}
+.opt{position:relative;display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:rgba(255,244,226,.07);border:1.5px solid rgba(255,244,226,.18);border-radius:14px;padding:13px 14px;color:var(--cream);font-family:inherit;font-size:15px;line-height:1.36;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:0 0 22px;height:22px;border-radius:6px;background:rgba(255,244,226,.16);display:grid;place-items:center;font-size:11.5px;font-weight:900;margin-top:1px}
+.opt.correct{background:rgba(43,209,176,.2);border-color:var(--teal)}
+.opt.correct .k{background:var(--teal);color:#0B2B25}
+.opt.wrong{background:rgba(232,69,47,.18);border-color:var(--red);animation:shake .32s}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.dim{opacity:.42}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ---------- reveal ---------- */
+.reveal{margin-top:16px}
+.memecard{border:3px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:7px 7px 0 rgba(0,0,0,.35);background:#fff}
+.mc-top{background:#fff;color:#111;padding:12px 13px;font-size:14px;line-height:1.3;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.mc-art{position:relative;height:126px;background:linear-gradient(160deg,#3B1E57,#6B1B44);display:grid;place-items:center}
+.mc-art svg{width:118px;height:118px;margin-top:8px}
+.mc-bot{background:var(--marigold);color:#111;padding:12px 13px;font-size:15.5px;line-height:1.28;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.stamp{position:absolute;right:10px;top:10px;transform:rotate(7deg);border:2.5px solid;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:900;letter-spacing:.08em}
+.stamp.good{color:var(--teal);border-color:var(--teal);background:rgba(43,209,176,.12)}
+.stamp.bad{color:#FF7A6A;border-color:#FF7A6A;background:rgba(232,69,47,.14)}
+.why{font-size:13.5px;line-height:1.45;color:rgba(255,244,226,.78);margin:11px 2px 15px;border-left:2px solid rgba(255,182,39,.5);padding-left:10px}
+
+/* ---------- end ---------- */
+.endhead{text-align:center;margin:6px 0 16px}
+.endhead .big{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.endhead .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,244,226,.6);margin-top:6px}
+.rank{background:var(--cream);color:#1A0F2B;border:3px solid var(--line);border-radius:10px;padding:16px;text-align:center;box-shadow:7px 7px 0 rgba(0,0,0,.35);margin-bottom:14px}
+.rank .r1{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:900;color:#7A1B4C}
+.rank .r2{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.1}
+.rank .r3{font-size:13.5px;font-weight:600;color:#4A2C5E}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat{background:rgba(255,244,226,.07);border:1.5px solid rgba(255,244,226,.14);border-radius:12px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,244,226,.6)}
+.hidden{display:none!important}
+.float{position:fixed;pointer-events:none;font-weight:900;font-size:26px;color:var(--marigold);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:floatUp .9s ease-out forwards;z-index:50}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-52px) scale(1.05)}}
+
+@media (min-width:760px){
+  .app{width:100%;margin:0 auto;max-width:780px;padding:30px 22px 44px}
+  .logo-main{font-size:23px}
+  .hero h1{font-size:38px}
+  .hero-art{width:150px;flex-basis:150px}
+  .hero .sub{font-size:16px}
+  .situation p{font-size:23px}
+  .opt{font-size:16.5px;padding:15px 16px}
+  .face{width:96px;flex-basis:96px}
+  .bubble{font-size:15.5px}
+  .mc-top{font-size:16px}.mc-bot{font-size:18px}
+  .mc-art{height:150px}.mc-art svg{width:140px;height:140px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="logo"><span class="logo-main">Meme Match</span><span class="logo-sub">मीम मैच</span></div>
+    <div class="chips">
+      <div class="chip you"><span class="lbl">तुम</span><b id="pScore">0</b></div>
+      <div class="chip him"><span class="lbl">बिट्टू</span><b id="bScore">0</b></div>
+    </div>
+  </header>
+
+  <main id="viewIntro" class="view">
+    <div class="hero">
+      <div class="hero-art" id="heroFace"></div>
+      <div class="hero-txt">
+        <h1>Bittu se zyada funny kaun?</h1>
+        <p class="sub">Situation padho, sahi punchline chuno. Bittu bhi khel raha hai — Canada se aaya hai, isliye khud ko expert samajhta hai.</p>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>10 rounds.</b> Har round 15 second ka.</li>
+      <li><b>Sahi jawab</b> = 100 point, plus streak bonus aur time bonus.</li>
+      <li><b>Bittu bhi</b> apna jawab chunta hai. Uska score neeche chalta rahega.</li>
+    </ul>
+    <button class="btn primary" id="startBtn">Shuru karo →</button>
+    <p class="tiny">Ghar me jitne log hain, sabse zyada hasne wala hi asli winner hai.</p>
+  </main>
+
+  <main id="viewPlay" class="view hidden">
+    <div class="host">
+      <div class="face" id="face"></div>
+      <div class="bubble"><p id="bubbleText" style="margin:0"></p></div>
+    </div>
+    <div class="meta"><span id="roundLbl">Round 1 / 12</span><span class="streak" id="streakLbl">Streak 0</span></div>
+    <div class="timer" id="timerWrap"><i id="timerBar"></i></div>
+    <div class="situation">
+      <span class="tag">Situation</span>
+      <p id="sitText"></p>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="reveal hidden" id="reveal">
+      <div class="memecard">
+        <div class="mc-top" id="mcTop"></div>
+        <div class="mc-art" id="mcArt"><span class="stamp" id="stamp">Sahi</span></div>
+        <div class="mc-bot" id="mcBot"></div>
+      </div>
+      <p class="why" id="whyText"></p>
+      <button class="btn primary" id="nextBtn">Aage badho →</button>
+    </div>
+  </main>
+
+  <main id="viewEnd" class="view hidden">
+    <div class="host">
+      <div class="face" id="endFace"></div>
+      <div class="bubble"><p id="endBubble" style="margin:0"></p></div>
+    </div>
+    <div class="endhead">
+      <div class="big" id="finalScore">0</div>
+      <div class="lbl">Tumhare point</div>
+    </div>
+    <div class="rank">
+      <div class="r1">Tumhara rank</div>
+      <div class="r2" id="rankName">—</div>
+      <div class="r3" id="rankLine">—</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stCorrect">0</b><span>Sahi</span></div>
+      <div class="stat"><b id="stBest">0</b><span>Best streak</span></div>
+      <div class="stat"><b id="stBittu">0</b><span>Bittu</span></div>
+    </div>
+    <button class="btn primary" id="againBtn">Phir se khelo</button>
+    <button class="btn ghost" id="shareBtn">Score copy karo</button>
+    <p class="tiny" id="copyMsg"></p>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------- Bittu ka chehra ---------------- */
+  function faceSVG(mood){
+    var m = mood || "idle";
+    var browL = 'M39 39 q9 -6 17 -1', browR = 'M64 38 q9 -5 17 1';
+    var eyes = '<ellipse cx="48" cy="52" rx="6.6" ry="7.2" fill="#fff"/><circle cx="48.6" cy="53.2" r="3.5" fill="#241826"/><circle cx="50" cy="51.6" r="1.1" fill="#fff"/>' +
+               '<ellipse cx="72" cy="52" rx="6.6" ry="7.2" fill="#fff"/><circle cx="72.6" cy="53.2" r="3.5" fill="#241826"/><circle cx="74" cy="51.6" r="1.1" fill="#fff"/>';
+    var mouth = '<path d="M48 71 q12 6 22 -1" stroke="#5A2E22" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    if(m === "laugh"){
+      eyes = '<path d="M41 53 q7 -8 14 0" stroke="#241826" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+             '<path d="M65 53 q7 -8 14 0" stroke="#241826" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M45 65 q15 20 30 0 z" fill="#6B1F1F"/><path d="M51 78 q9 6 18 0 q-9 4 -18 0" fill="#E87272"/>';
+      browL = 'M39 36 q9 -7 17 -2'; browR = 'M64 34 q9 -4 17 2';
+    } else if(m === "smug"){
+      browL = 'M38 40 q9 -4 17 0'; browR = 'M64 33 q9 -8 17 -2';
+      mouth = '<path d="M48 71 q13 5 23 -4" stroke="#5A2E22" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    } else if(m === "sad"){
+      browL = 'M38 36 q9 5 17 6'; browR = 'M64 42 q9 -1 17 -6';
+      eyes = '<ellipse cx="48" cy="54" rx="6.2" ry="6.8" fill="#fff"/><circle cx="48" cy="56" r="3.3" fill="#241826"/>' +
+             '<ellipse cx="72" cy="54" rx="6.2" ry="6.8" fill="#fff"/><circle cx="72" cy="56" r="3.3" fill="#241826"/>';
+      mouth = '<path d="M50 75 q10 -7 20 0" stroke="#5A2E22" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    } else if(m === "wow"){
+      browL = 'M39 34 q9 -7 17 -2'; browR = 'M64 32 q9 -5 17 2';
+      mouth = '<ellipse cx="60" cy="73" rx="7.5" ry="9" fill="#6B1F1F"/>';
+    }
+    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M14 120 C18 95 38 86 60 86 C82 86 102 95 106 120 Z" fill="#2BD1B0"/>' +
+      '<path d="M52 86 h16 v14 a8 8 0 0 1 -16 0 z" fill="#D2966A"/>' +
+      '<circle cx="60" cy="100" r="4.6" fill="#FFB627"/><circle cx="60" cy="100" r="2" fill="#B87B0C"/>' +
+      '<ellipse cx="32" cy="56" rx="5.4" ry="6.6" fill="#E7B183"/><ellipse cx="88" cy="56" rx="5.4" ry="6.6" fill="#E7B183"/>' +
+      '<ellipse cx="60" cy="52" rx="28" ry="31" fill="#E7B183"/>' +
+      '<path d="M32 44 C30 16 90 16 88 44 C84 29 74 25 60 25 C46 25 36 29 32 44 Z" fill="#241826"/>' +
+      '<path d="M34 26 C40 14 80 12 88 26 C80 20 44 18 34 26 Z" fill="#3A2438"/>' +
+      '<path d="' + browL + '" stroke="#241826" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + browR + '" stroke="#241826" stroke-width="3.6" fill="none" stroke-linecap="round"/>' +
+      eyes +
+      '<path d="M60 55 q-3 8 2 9" stroke="#C98C60" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      mouth +
+      '<path d="M42 66 q4 20 18 22 q14 -2 18 -22 q-18 8 -36 0 z" fill="#3A2438" opacity=".14"/>' +
+      '</svg>';
+  }
+
+  /* ---------------- rounds ---------------- */
+  var ROUNDS = [
+    {s:"Papa ne electricity bill khola. Chashma utaara. Phir se pehna. Phir mujhe dekha.",
+     o:["Beta, AC ka remote wapas de.","Kal se subah paanch baje uthna.","Tumhari shaadi pakki kar di maine.","Ye bill hai ya gaadi ki EMI?"],a:0,bp:0,
+     ok:"Bilkul. Papa bill dekh ke remote maangte hain. Har mahine. Ye ritual hai, koi surprise nahi.",
+     no:"Bhai, papa bill dekh ke shaadi ki baat nahi karte. Wo seedha AC pe aate hain. Har baar."},
+
+    {s:"Shaadi me aunty ne poocha: \"Beta, ab kab?\" Maine bola \"Aunty, abhi career pe focus hai.\"",
+     o:["Aunty: \"Arey, hum bhi focus karte hain - sabki shaadi pe.\"","Aunty: \"Career bhi ek din shaadi kar lega, beta.\"","Aunty ne mithai ka dabba aage badha diya.","Aunty: \"Achha, toh ladki kaun hai?\" - career suna hi nahi."],a:3,bp:1,
+     ok:"Sahi pakda. Aunty ne career wala word suna hi nahi. Unke kaan me sirf \"abhi nahi\" pada.",
+     no:"Nahi bhai. Aunty career samajhti hain. Bas \"abhi\" nahi samajhti. Isliye agla sawaal ladki ka aata hai."},
+
+    {s:"Cousin Canada se aaya hai. Har baat ke baad bolta hai, \"You know, in Canada...\"",
+     o:["Maine bola \"bhai, yahan bhi AC hai.\"","Papa ne poocha \"wapas kab ja raha hai?\" - sabne taali bajaayi.","Usne snow ki kahani sunaayi. Chaar baar.","Mummy ne usse bhi zyada Canada ki baatein shuru kar di."],a:1,bp:2,
+     ok:"Haan! Papa ka sawaal hi asli punchline hai. Canada ka mausam poochhne se pehle poochho, ticket kab ki hai.",
+     no:"Close tha. Par asli maza tab hai jab Papa poochhein: wapas kab ja raha hai. Poora kamra ek saath saans leta hai."},
+
+    {s:"Shopkeeper: \"Sir, change nahi hai.\" Maine 500 ka note diya.",
+     o:["Usne 480 rupaye sikkon me gine, ek-ek karke, aankh me aankh daal ke.","Usne Paytm ka QR nikaal diya, muskura ke.","Usne bola \"kal aa jaana sir.\"","Usne poora gala khol ke chhutta kar diya."],a:0,bp:3,
+     ok:"Haan! Change nahi hai ka matlab hota hai: sikka hai, chhutta nahi. Aur wo tumhe ginega, dheere-dheere, apni marzi se.",
+     no:"Nahi bhai. Change nahi hai ka matlab kabhi Paytm nahi hota. Matlab hota hai: sikka hai, aur tum sunoge."},
+
+    {s:"Family WhatsApp group, subah 6 baje: \"Good Morning\" + 3 phool + 1 bhagwan ki photo + \"Sabka din shubh ho.\"",
+     o:["9 baje tak 47 \"Good morning\" aur ek \"Ye group sirf important baaton ke liye hai.\"","Mummy ne group chhod diya.","Papa ne 2016 ka meme bheja.","Sabne ek saath \"Jai Shree Krishna\" likha."],a:0,bp:0,
+     ok:"Perfect. Aur wo \"important baaton ke liye\" wala message bhi usi aunty ne bheja hoga, apna good morning bhejne ke baad.",
+     no:"Nahi. Group chhootta nahi. Bas 47 good mornings aate hain aur ek warning. Dono ek hi aunty se."},
+
+    {s:"Dadi ne poocha: \"Beta, mobile me kya dekhte rehte ho poora din?\"",
+     o:["Maine bola \"Dadi, kaam.\" Usne bola \"Achha, toh mera phone bhi theek kar do.\"","Dadi ne apna phone nikaal ke Instagram khol liya.","Dadi: \"Haan haan, sab kaam hi hai.\"","Dadi ne charger maang liya."],a:0,bp:1,
+     ok:"Bilkul. Dadi ko \"kaam\" bola, toh tum engineer ban gaye. Ab unka phone theek karo, warna Dadi tumhara phone le lengi.",
+     no:"Nahi bhai. Dadi ka reply hamesha practical hota hai: achha? toh mera phone theek kar do. Kaam ka matlab kaam."},
+
+    {s:"Mummy ne kaha \"Beta, thoda weight kam kar lo.\" Maine bola \"Mummy, ye muscle hai.\"",
+     o:["Mummy: \"Haan beta, muscle hi hai. Ab is muscle ko dhoop dikhao, bahar niklo.\"","Mummy: \"Achha, toh gym jaata hai?\"","Mummy ne salad ka dabba de diya.","Mummy: \"Muscle ko ghee chahiye hota hai?\""],a:0,bp:3,
+     ok:"Ha ha! \"Muscle ko dhoop dikhao\" - Mummy ka tareeka hai, bina insult kiye insult karna.",
+     no:"Nahi. Mummy debate nahi karti. Wo muscle ko bahar nikalne bhejti hain, aur khana band nahi karti."},
+
+    {s:"Aunty ne plate me teen samose, do kachori aur ek gulab jamun diya. Maine bola \"Aunty, diet pe hoon.\"",
+     o:["Aunty: \"Arey, diet ka matlab thoda-thoda khana hota hai. Teen cheez thoda hi hai.\"","Aunty ne jamun wapas le liya.","Aunty: \"Diet? Tumhare Papa ko bolo.\"","Aunty: \"Achha, toh ek samosa kam kar deti hoon.\""],a:0,bp:2,
+     ok:"Sahi. \"Thoda-thoda\" ka matlab Aunty ki dictionary me poori plate hota hai. Diet ka matlab sirf ye hai ki tumhe guilt ke saath khana hai.",
+     no:"Nahi bhai. Aunty diet ko galti se samajhti hain. Teen cheez = thoda. Ye unka hisaab hai."},
+
+    {s:"Papa ne TV pe news dekhi aur bole: \"Beta, ye TikTok band ho raha hai.\"",
+     o:["Maine bola \"Papa, main Instagram chalata hoon.\" Papa: \"Wahi toh. Naam badalta hai, kaam wahi.\"","Papa ne mera phone cheen liya.","Papa: \"Achha, toh tum kya dekhte ho?\"","Papa ne bina kuch bole channel badal diya."],a:0,bp:0,
+     ok:"Ha! Papa ne das second me poora internet samajh liya. Naam badalta hai, kaam wahi.",
+     no:"Nahi. Papa ka jawab chhota aur fatal hota hai: naam badalta hai, kaam wahi. Isliye wo news dekhte hain."},
+
+    {s:"Rickshaw wale bhaiya ne poocha: \"Meter se ya fix?\"",
+     o:["Maine bola \"fix\". Unhone bola \"Theek hai, 250. Meter se 180 aata, par tumne fix bola.\"","Unhone meter chalu kar diya.","Unhone bola \"jahan jaana hai wahan jaao.\"","Unhone bola \"50 extra, traffic hai.\""],a:0,bp:2,
+     ok:"Haan bhai! Fix bolne ki saza hamesha meter se zyada hoti hai. Ye physics hai, bargain nahi.",
+     no:"Nahi. Rickshaw me fix ka matlab hota hai: meter se zyada, par muskura ke. Aur meter pe bhi extra."},
+
+    {s:"Mummy ne fridge khola: \"Kuch bana doon?\" Maine bola \"Kuch bhi.\"",
+     o:["Do minute baad: \"Kuch bhi nahi hota. Batao kya khaoge.\" - aur fridge band.","Mummy ne Maggi bana di.","Mummy ne poora khana garam kar diya.","Mummy: \"Theek hai, main kuch bhi bana deti hoon.\""],a:0,bp:1,
+     ok:"Bilkul sahi. \"Kuch bhi\" ka matlab Mummy ke liye hota hai: mujhse poochho, phir main decide karungi. Fridge band, sawaal chalu.",
+     no:"Nahi bhai. \"Kuch bhi\" sunke Mummy ka dimaag band ho jaata hai. Fridge band, sawaal chalu."},
+
+    {s:"Sharma ji ka beta IIT me select ho gaya. Papa ne mujhe dekha.",
+     o:["Maine pehle hi bol diya \"Papa, main apni life me khush hoon.\" Papa: \"Achha? Toh Sharma ji ko bhi bata do.\"","Papa: \"Tum bhi kar lo.\"","Papa ne Sharma ji ko phone kar diya.","Papa ne mithai mangwa li."],a:0,bp:3,
+     ok:"Ha ha ha! Papa ka point simple hai: khushi ho toh proof do. Sharma ji ke saamne.",
+     no:"Nahi. Papa comparison nahi karte. Wo bas witness maangte hain. Aur mithai Sharma ji se aati hai."}
+  ];
+
+  var QUOTES = [
+    "Main Canada se aaya hoon. Wahan log meme nahi samajhte. Isliye main yahan hoon.",
+    "Dekho, main tumse zyada funny hoon. Par tum try kar sakte ho. Family ke saamne.",
+    "Meri ek hi rule hai: jo jawab sabse zyada fit baithe, wahi sahi. Baaki sab WhatsApp forward.",
+    "Aunty ka sawaal ho ya papa ka bill - punchline hamesha wahi hoti hai jo sabse dard bhara ho.",
+    "Main har round apna jawab chunta hoon. Haar ke baad excuse bhi chunta hoon."
+  ];
+
+  var state = {order:[], i:0, score:0, bscore:0, streak:0, best:0, correct:0, answered:false, t:null, left:15, bpick:0};
+
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+  /* ---------------- sound ---------------- */
+  var actx = null;
+  function tone(freq, dur, type, gain){
+    try{
+      if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.value = gain || 0.06;
+      o.connect(g); g.connect(actx.destination);
+      var now = actx.currentTime;
+      g.gain.setValueAtTime(g.gain.value, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      o.start(now); o.stop(now + dur);
+    }catch(e){}
+  }
+  function sfxGood(){ tone(523,.12,"triangle",.07); setTimeout(function(){tone(784,.18,"triangle",.07);},95); }
+  function sfxBad(){ tone(196,.22,"sawtooth",.05); }
+
+  /* ---------------- talk ---------------- */
+  var typeTimer = null, faceEl = null;
+  function setFace(mood){
+    var el = faceEl || $("face");
+    if(!el) return;
+    el.innerHTML = faceSVG(mood);
+    el.classList.add("pop");
+    setTimeout(function(){ el.classList.remove("pop"); }, 190);
+  }
+  function say(text, mood, targetBubble){
+    var b = targetBubble || $("bubbleText");
+    setFace(mood || "idle");
+    if(typeTimer) clearInterval(typeTimer);
+    b.textContent = "";
+    var i = 0;
+    typeTimer = setInterval(function(){
+      i += 2;
+      b.textContent = text.slice(0, i);
+      if(i >= text.length){ clearInterval(typeTimer); typeTimer = null; }
+    }, 12);
+  }
+
+  function floatPts(n, el){
+    var f = document.createElement("div");
+    f.className = "float"; f.textContent = "+" + n;
+    var r = el.getBoundingClientRect();
+    f.style.left = (r.left + r.width*0.5 - 18) + "px";
+    f.style.top = (r.top - 6) + "px";
+    document.body.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 950);
+  }
+
+  function show(id){ ["viewIntro","viewPlay","viewEnd"].forEach(function(v){ $(v).classList.toggle("hidden", v !== id); }); }
+
+  function start(){
+    state.order = shuffle(ROUNDS).slice(0,10);
+    state.i = 0; state.score = 0; state.bscore = 0; state.streak = 0; state.best = 0; state.correct = 0;
+    $("pScore").textContent = "0"; $("bScore").textContent = "0";
+    faceEl = $("face");
+    show("viewPlay");
+    say(QUOTES[Math.floor(Math.random()*QUOTES.length)], "smug");
+    render();
+  }
+
+  function render(){
+    var r = state.order[state.i];
+    state.answered = false;
+    $("roundLbl").textContent = "Round " + (state.i+1) + " / " + state.order.length;
+    $("streakLbl").textContent = "Streak " + state.streak;
+    $("sitText").textContent = r.s;
+    $("reveal").classList.add("hidden");
+    var box = $("opts");
+    box.innerHTML = "";
+    var keys = ["A","B","C","D"];
+    r.o.forEach(function(txt, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.i = idx;
+      b.innerHTML = '<span class="k">' + keys[idx] + '</span><span class="t"></span>';
+      b.querySelector(".t").textContent = txt;
+      b.addEventListener("click", function(){ answer(idx, b); });
+      box.appendChild(b);
+    });
+    state.left = 15;
+    $("timerBar").style.width = "100%";
+    $("timerWrap").classList.remove("low");
+    if(state.t) clearInterval(state.t);
+    state.t = setInterval(function(){
+      state.left -= 0.1;
+      if(state.left <= 0){ clearInterval(state.t); state.t = null; answer(-1, null); return; }
+      $("timerBar").style.width = Math.max(0, (state.left/15*100)) + "%";
+      if(state.left <= 4) $("timerWrap").classList.add("low");
+    }, 100);
+  }
+
+  function answer(pick, el){
+    if(state.answered) return;
+    state.answered = true;
+    if(state.t){ clearInterval(state.t); state.t = null; }
+    var r = state.order[state.i];
+    var right = pick === r.a;
+    var opts = Array.prototype.slice.call(document.querySelectorAll(".opt"));
+    opts.forEach(function(b){
+      b.disabled = true;
+      var i = parseInt(b.dataset.i, 10);
+      if(i === r.a) b.classList.add("correct");
+      else if(i === pick) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+
+    var bittuRight = r.bp === r.a;
+    if(bittuRight) state.bscore += 100;
+    $("bScore").textContent = state.bscore;
+
+    if(right){
+      state.correct++;
+      state.streak++;
+      if(state.streak > state.best) state.best = state.streak;
+      var bonus = Math.min(60, (state.streak-1)*20);
+      var timeBonus = Math.max(0, Math.round(state.left*2));
+      var gained = 100 + bonus + timeBonus;
+      state.score += gained;
+      $("pScore").textContent = state.score;
+      $("streakLbl").textContent = "Streak " + state.streak;
+      if(el) floatPts(gained, el);
+      sfxGood();
+      say(r.ok, "laugh");
+    } else {
+      state.streak = 0;
+      $("streakLbl").textContent = "Streak 0";
+      sfxBad();
+      say(r.no, "smug");
+    }
+
+    $("mcTop").textContent = r.s;
+    $("mcBot").textContent = r.o[r.a];
+    var art = $("mcArt");
+    var stamp = $("stamp");
+    stamp.className = "stamp " + (right ? "good" : "bad");
+    stamp.textContent = right ? "Sahi" : "Galat";
+    art.innerHTML = faceSVG(right ? "laugh" : "smug");
+    art.appendChild(stamp);
+
+    var bits = [];
+    bits.push(right ? "Tumne sahi pakda." : (pick === -1 ? "Time up. Agli baar jaldi." : "Tum galat jaao, Bittu khush."));
+    bits.push("Bittu ka pick: " + "ABCD".charAt(r.bp) + " - " + (bittuRight ? "wo bhi sahi tha." : "wo bhi phas gaya."));
+    $("whyText").textContent = bits.join(" ");
+    $("reveal").classList.remove("hidden");
+    $("nextBtn").textContent = (state.i + 1 >= state.order.length) ? "Result dekho →" : "Aage badho →";
+    setTimeout(function(){ $("reveal").scrollIntoView({behavior:"smooth", block:"nearest"}); }, 120);
+  }
+
+  function next(){
+    state.i++;
+    if(state.i >= state.order.length){ end(); return; }
+    render();
+    say(QUOTES[state.i % QUOTES.length], state.streak > 1 ? "laugh" : "idle");
+  }
+
+  function end(){
+    show("viewEnd");
+    faceEl = $("endFace");
+    var acc = state.correct / state.order.length;
+    var rank, line;
+    if(acc >= 0.9){ rank = "Ghar ka Meme King"; line = "Aunty bhi haari. Papa ne kaha: iski shaadi jaldi karao, ye baat bahar na jaaye."; }
+    else if(acc >= 0.7){ rank = "WhatsApp Forward Expert"; line = "Tumhare jokes family group me survive karte hain. Bas ek aunty ko lagta hai tumne khud banaya."; }
+    else if(acc >= 0.5){ rank = "Chai ke saath Comedy"; line = "Aadha ghar hansta hai, aadha chai peeta hai. Wo bhi jeet hai."; }
+    else if(acc >= 0.3){ rank = "Silent Reader, Loud Laugher"; line = "Tum khud joke nahi maarte. Tum sirf Bittu pe hanste ho. Wo bhi ek talent hai."; }
+    else { rank = "Family ka Shaant Bachcha"; line = "Tumne kuch nahi kaha, aur poora kamra bol raha hai. Aunty ke paas ab naya topic hai."; }
+    if(state.score > state.bscore){
+      line += " Aur Bittu ko hara diya - wo ab bol raha hai ki Canada me internet slow tha.";
+    } else if(state.score < state.bscore){
+      line += " Bittu jeeta, aur wo ise agle saal ke har function me sunayega.";
+    } else {
+      line += " Barabar ka tie. Matlab dono ko ghar walon ne ek hi nazar se dekha.";
+    }
+    $("finalScore").textContent = state.score;
+    $("rankName").textContent = rank;
+    $("rankLine").textContent = line;
+    $("stCorrect").textContent = state.correct + "/" + state.order.length;
+    $("stBest").textContent = state.best;
+    $("stBittu").textContent = state.bscore;
+    say(state.score > state.bscore ? "Theek hai, tum jeete. Main Canada wapas ja raha hoon." : "Dekha? Maine bola tha. Meme mere baap ka kaam hai.", state.score > state.bscore ? "sad" : "laugh", $("endBubble"));
+    $("copyMsg").textContent = "";
+  }
+
+  function copyScore(){
+    var txt = "Meme Match: " + state.score + " point, " + state.correct + "/" + state.order.length + " sahi. Bittu: " + state.bscore + ".";
+    var done = function(){ $("copyMsg").textContent = "Copy ho gaya. Group me bhej do."; };
+    try{
+      navigator.clipboard.writeText(txt).then(done, function(){ $("copyMsg").textContent = txt; });
+    }catch(e){ $("copyMsg").textContent = txt; }
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("againBtn").addEventListener("click", function(){ show("viewIntro"); faceEl = null; });
+  $("nextBtn").addEventListener("click", next);
+  $("shareBtn").addEventListener("click", copyScore);
+  $("heroFace").innerHTML = faceSVG("smug");
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && state.answered && !$("reveal").classList.contains("hidden")){ next(); }
+  });
+
+  window.__game = {state: state, ROUNDS: ROUNDS};
+})();
+</script>
+</body>
+</html>

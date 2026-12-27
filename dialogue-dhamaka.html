@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E060B">
+<meta name="description" content="Dialogue Dhamaka — Bollywood dialogue pehchano, line pooro karo, Filmy Chacha ke saath.">
+<title>Dialogue Dhamaka — Filmy Chacha ke saath</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E060B'/%3E%3Ccircle cx='32' cy='34' r='17' fill='%23D9A26F'/%3E%3Cpath d='M15 32c0-13 34-13 34 0 0-10-8-14-17-14s-17 4-17 14z' fill='%23555'/%3E%3Ccircle cx='26' cy='34' r='2.4' fill='%23222'/%3E%3Ccircle cx='38' cy='34' r='2.4' fill='%23222'/%3E%3Cpath d='M23 43q9 4 18 0' stroke='%23333' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --ink:#1E060B; --maroon:#3D0A14; --maroon2:#56101E;
+  --gold:#F2C14E; --gold2:#B8892B; --cream:#FFF1D6; --cream2:#F0DCB4;
+  --red:#C4232F; --teal:#25B7A6;
+}
+body{
+  background:
+    radial-gradient(70% 45% at 50% -8%, rgba(242,193,78,.30) 0%, rgba(242,193,78,0) 62%),
+    radial-gradient(120% 70% at 50% 108%, #6B1020 0%, rgba(107,16,32,0) 60%),
+    var(--ink);
+  color:var(--cream);
+  font-family:"DejaVu Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  min-height:100dvh;-webkit-font-smoothing:antialiased;
+}
+.app{max-width:620px;margin:0 auto;padding:14px 14px 34px}
+
+/* film strip */
+.strip{height:9px;border-radius:2px;background:repeating-linear-gradient(90deg,#2A0A10 0 10px,transparent 10px 20px);opacity:.55;margin:0 0 12px}
+
+.bar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 2px 12px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-size:18px;font-weight:900;letter-spacing:.01em;text-transform:uppercase;color:var(--gold)}
+.logo-sub{font-size:11px;letter-spacing:.14em;color:rgba(255,241,214,.6);margin-top:5px}
+.chip{display:flex;align-items:center;gap:7px;background:rgba(242,193,78,.12);border:1.5px solid rgba(242,193,78,.4);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--gold);white-space:nowrap}
+.chip b{font-size:15px;font-variant-numeric:tabular-nums;color:var(--cream)}
+
+/* intro */
+.hero{display:flex;gap:12px;align-items:flex-end;margin:8px 0 18px}
+.hero-art{width:118px;flex:0 0 118px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.hero h1{font-size:26px;line-height:1.05;letter-spacing:-.03em;margin:0 0 9px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:14.5px;line-height:1.45;margin:0;color:#F3E3C6;opacity:.9}
+.rules{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.rules li{background:rgba(255,241,214,.05);border:1.5px solid rgba(242,193,78,.22);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.42}
+.rules b{color:var(--gold)}
+
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:17px 18px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;transition:transform .12s ease}
+.btn:active{transform:translateY(2px)}
+.btn.primary{background:var(--gold);color:#2A0A10;box-shadow:0 5px 0 var(--gold2)}
+.btn.primary:active{box-shadow:0 2px 0 var(--gold2)}
+.btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,241,214,.3);margin-top:10px}
+.tiny{font-size:12px;text-align:center;color:rgba(255,241,214,.5);margin:14px 0 0}
+
+/* host */
+.host{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.face{width:84px;flex:0 0 84px;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.face.pop{transform:scale(1.07) rotate(2deg)}
+.bubble{position:relative;flex:1;background:var(--cream);color:#3D0A14;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:14px;line-height:1.42;font-weight:600;min-height:44px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.bubble:after{content:"";position:absolute;left:-7px;top:10px;width:0;height:0;border:7px solid transparent;border-right-color:var(--cream);border-left:0}
+
+/* meta */
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 2px 10px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,241,214,.62)}
+.meta .lvl{color:var(--gold);font-weight:800}
+.dots{display:flex;gap:4px;margin:0 2px 14px}
+.dots i{height:4px;flex:1;background:rgba(255,241,214,.16);border-radius:99px;transition:background .2s}
+.dots i.done{background:var(--gold)}
+.dots i.now{background:var(--red)}
+
+/* dialogue card */
+.screen{position:relative;background:linear-gradient(180deg,#FFF6E2,#F6E3BE);color:#2A0A10;border-radius:6px;padding:18px 18px 20px;box-shadow:0 10px 0 rgba(0,0,0,.32), inset 0 0 0 2px rgba(184,137,43,.55), inset 0 0 0 8px rgba(255,255,255,.5);margin-bottom:16px;overflow:hidden}
+.screen:before,.screen:after{content:"";position:absolute;width:16px;height:16px;border:2px solid rgba(184,137,43,.6)}
+.screen:before{left:10px;top:10px;border-right:0;border-bottom:0}
+.screen:after{right:10px;bottom:10px;border-left:0;border-top:0}
+.screen .tag{display:inline-block;font-size:10px;letter-spacing:.22em;font-weight:900;background:#2A0A10;color:var(--gold);padding:4px 9px;border-radius:3px;margin-bottom:12px}
+.screen .line{margin:0;font-family:"DejaVu Serif",Georgia,"Noto Serif Devanagari",serif;font-size:22px;line-height:1.34;font-weight:700;letter-spacing:-.01em}
+.screen .line .blank{display:inline-block;min-width:70px;border-bottom:3px solid rgba(196,35,47,.55);color:var(--red)}
+.screen .who{margin:12px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7A4B14;font-weight:800}
+
+/* options */
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:rgba(255,241,214,.06);border:1.5px solid rgba(242,193,78,.26);border-radius:12px;padding:13px 14px;color:var(--cream);font-family:inherit;font-size:15px;line-height:1.36;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.opt .k{flex:0 0 22px;height:22px;border-radius:4px;background:rgba(242,193,78,.2);color:var(--gold);display:grid;place-items:center;font-size:11.5px;font-weight:900;margin-top:1px}
+.opt.correct{background:rgba(37,183,166,.18);border-color:var(--teal)}
+.opt.correct .k{background:var(--teal);color:#04241F}
+.opt.wrong{background:rgba(196,35,47,.22);border-color:var(--red);animation:shake .32s}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt.dim{opacity:.4}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* reveal */
+.reveal{margin-top:16px}
+.filmcard{background:linear-gradient(180deg,#4A0D18,#2A070E);border:2px solid var(--gold);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.filmcard .fname{font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--gold);line-height:1.1}
+.filmcard .fmeta{font-size:12px;color:rgba(255,241,214,.72);margin-top:4px;line-height:1.35}
+.tick{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900}
+.tick.good{background:var(--teal);color:#04241F}
+.tick.bad{background:var(--red);color:#fff}
+.why{font-size:13.5px;line-height:1.45;color:rgba(255,241,214,.75);margin:12px 2px 15px;border-left:2px solid rgba(242,193,78,.5);padding-left:10px}
+
+/* interval */
+.interval{text-align:center;padding:26px 8px}
+.interval .k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.interval h2{font-size:30px;line-height:1.1;margin:10px 0 8px;letter-spacing:-.03em}
+.interval p{font-size:14.5px;line-height:1.5;color:rgba(255,241,214,.8);margin:0 auto 20px;max-width:34ch}
+
+/* end */
+.endhead{text-align:center;margin:6px 0 16px}
+.endhead .big{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.endhead .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,241,214,.55);margin-top:8px}
+.rank{background:var(--cream);color:#2A0A10;border-radius:8px;padding:16px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.32);margin-bottom:14px;border:2px solid var(--gold)}
+.rank .r1{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#8A5A16}
+.rank .r2{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:7px 0 5px;line-height:1.12}
+.rank .r3{font-size:13.5px;font-weight:600;color:#5A3010;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.stat{background:rgba(255,241,214,.06);border:1.5px solid rgba(242,193,78,.2);border-radius:12px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold)}
+.stat span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,241,214,.55)}
+.hidden{display:none!important}
+.float{position:fixed;pointer-events:none;font-weight:900;font-size:26px;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.5);animation:floatUp .9s ease-out forwards;z-index:50}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-52px) scale(1.05)}}
+
+@media (min-width:760px){
+  .app{width:100%;margin:0 auto;max-width:780px;padding:30px 22px 44px}
+  .hero h1{font-size:38px}
+  .hero-art{width:150px;flex-basis:150px}
+  .screen .line{font-size:27px}
+  .opt{font-size:16.5px;padding:15px 16px}
+  .face{width:98px;flex-basis:98px}
+  .bubble{font-size:15.5px}
+  .filmcard .fname{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="strip"></div>
+  <header class="bar">
+    <div class="logo"><span class="logo-main">Dialogue Dhamaka</span><span class="logo-sub">डायलॉग धमाका · फिल्मी चाचा के साथ</span></div>
+    <div class="chip">Score <b id="scoreTop">0</b></div>
+  </header>
+
+  <main id="viewIntro" class="view">
+    <div class="hero">
+      <div class="hero-art" id="heroFace"></div>
+      <div>
+        <h1>Chacha ka <em>dialogue</em>, tumhara jawab</h1>
+        <p class="sub">Har function me Chacha ek dialogue bolte hain aur poora kamra takiya utha leta hai. Aaj unka test hai — aur tum unke student.</p>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>Teen level.</b> Pehle line pooro, phir film pehchano, phir aage ka dialogue bolo.</li>
+      <li><b>Har level</b> pe point badhta hai. Streak bacha ke rakho.</li>
+      <li><b>Har jawab</b> ke baad Chacha acting karenge. Chahe tum galat ho.</li>
+    </ul>
+    <button class="btn primary" id="startBtn">Picture shuru karo →</button>
+    <p class="tiny">Purane dialogue, naye dialogue — poora ghar khel sakta hai.</p>
+  </main>
+
+  <main id="viewPlay" class="view hidden">
+    <div class="host">
+      <div class="face" id="face"></div>
+      <div class="bubble"><p id="bubbleText" style="margin:0"></p></div>
+    </div>
+    <div class="meta"><span class="lvl" id="lvlLbl">Level 1 · Line pooro karo</span><span id="roundLbl">1 / 12</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="screen">
+      <span class="tag" id="tagLbl">Dialogue</span>
+      <p class="line" id="lineText"></p>
+      <p class="who" id="lineWho"></p>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="reveal hidden" id="reveal">
+      <div class="filmcard">
+        <div><div class="fname" id="fname">—</div><div class="fmeta" id="fmeta">—</div></div>
+        <div class="tick good" id="tick">✓</div>
+      </div>
+      <p class="why" id="whyText"></p>
+      <button class="btn primary" id="nextBtn">Aage →</button>
+    </div>
+  </main>
+
+  <main id="viewInterval" class="view hidden">
+    <div class="host">
+      <div class="face" id="intFace"></div>
+      <div class="bubble"><p id="intBubble" style="margin:0"></p></div>
+    </div>
+    <div class="interval">
+      <div class="k">Interval</div>
+      <h2 id="intTitle">Chai break</h2>
+      <p id="intText"></p>
+      <button class="btn primary" id="intBtn">Aage badho →</button>
+    </div>
+  </main>
+
+  <main id="viewEnd" class="view hidden">
+    <div class="host">
+      <div class="face" id="endFace"></div>
+      <div class="bubble"><p id="endBubble" style="margin:0"></p></div>
+    </div>
+    <div class="endhead">
+      <div class="big" id="finalScore">0</div>
+      <div class="lbl">Filmy point</div>
+    </div>
+    <div class="rank">
+      <div class="r1">Tumhara certificate</div>
+      <div class="r2" id="rankName">—</div>
+      <div class="r3" id="rankLine">—</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stCorrect">0</b><span>Sahi</span></div>
+      <div class="stat"><b id="stBest">0</b><span>Best streak</span></div>
+      <div class="stat"><b id="stLevel">1</b><span>Level</span></div>
+    </div>
+    <button class="btn primary" id="againBtn">Phir se, ek aur show</button>
+    <button class="btn ghost" id="sigBtn">Chacha ka signature dialogue</button>
+    <p class="tiny" id="sigText"></p>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------------- Filmy Chacha ---------------- */
+  function faceSVG(mood){
+    var m = mood || "idle";
+    var browL = 'M38 45 q10 -4 17 0', browR = 'M65 45 q10 -4 17 0';
+    var eyes = '<circle cx="48" cy="54" r="3.6" fill="#241826"/><circle cx="50" cy="52.6" r="1" fill="#fff"/><circle cx="72" cy="54" r="3.6" fill="#241826"/><circle cx="74" cy="52.6" r="1" fill="#fff"/>';
+    var mouth = '<path d="M50 79 q10 6 20 0" stroke="#6B3A2A" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    var extra = '';
+    if(m === "drama"){
+      browL = 'M38 39 q10 -7 17 -1'; browR = 'M65 38 q10 -6 17 1';
+      mouth = '<path d="M47 72 q13 20 26 0 z" fill="#5E2418"/><path d="M53 86 q7 4 14 0 q-7 3 -14 0" fill="#C0504A"/>';
+      eyes = '<circle cx="48" cy="54" r="4.1" fill="#241826"/><circle cx="50" cy="52.4" r="1.1" fill="#fff"/><circle cx="72" cy="54" r="4.1" fill="#241826"/><circle cx="74" cy="52.4" r="1.1" fill="#fff"/>';
+    } else if(m === "laugh"){
+      browL = 'M38 41 q10 -6 17 -1'; browR = 'M65 40 q10 -5 17 1';
+      mouth = '<path d="M47 72 q13 18 26 0 z" fill="#5E2418"/>';
+      eyes = '<path d="M42 55 q6 -7 12 0" stroke="#241826" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M66 55 q6 -7 12 0" stroke="#241826" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    } else if(m === "sad"){
+      browL = 'M38 41 q10 6 17 7'; browR = 'M65 48 q10 -1 17 -7';
+      mouth = '<path d="M51 82 q9 -7 18 0" stroke="#6B3A2A" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      extra = '<path d="M40 60 q-3 10 1 12 q4 -3 1 -12 z" fill="#7FD3EA"/>';
+    } else if(m === "smug"){
+      browR = 'M65 38 q10 -6 17 -1';
+      mouth = '<path d="M50 79 q11 5 20 -4" stroke="#6B3A2A" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M10 120 C14 92 34 82 60 82 C86 82 106 92 110 120 Z" fill="#FFF1D6"/>' +
+      '<path d="M10 120 C14 92 32 82 46 82 C49 98 46 112 45 120 Z" fill="#8C1C2B"/>' +'<path d="M45 120 C46 112 49 98 46 82" stroke="#C9A227" stroke-width="1.6" fill="none"/>' +
+      '<path d="M52 80 h16 v12 a8 8 0 0 1 -16 0 z" fill="#C08A5C"/>' +
+      '<ellipse cx="32" cy="56" rx="5.4" ry="6.8" fill="#D9A26F"/><ellipse cx="88" cy="56" rx="5.4" ry="6.8" fill="#D9A26F"/>' +
+      '<ellipse cx="60" cy="50" rx="27" ry="29" fill="#D9A26F"/>' +
+      '<path d="M33 44 C31 20 89 20 87 44 C86 33 76 29 60 29 C44 29 34 33 33 44 Z" fill="#6E6A66"/>' +
+      '<path d="M34 34 C43 26 77 26 86 34 C77 30 43 30 34 34 Z" fill="#8C8781"/>' +
+      '<path d="M58.4 36 h3.2 v9 h-3.2 z" fill="#C9A227"/>' +
+      '<circle cx="60" cy="36.5" r="2.6" fill="#B23A2A"/>' +
+      '<path d="' + browL + '" stroke="#5A5652" stroke-width="3.8" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + browR + '" stroke="#5A5652" stroke-width="3.8" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="54" r="10.5" fill="none" stroke="#F2C14E" stroke-width="2.6"/>' +
+      '<circle cx="72" cy="54" r="10.5" fill="none" stroke="#F2C14E" stroke-width="2.6"/>' +
+      '<path d="M58.5 54 h3" stroke="#F2C14E" stroke-width="2.6"/>' +
+      '<path d="M37.5 52 L32 50" stroke="#F2C14E" stroke-width="2.2"/>' +
+      '<path d="M82.5 52 L88 50" stroke="#F2C14E" stroke-width="2.2"/>' +
+      eyes + extra +
+      '<path d="M60 60 q-3 6 1 7" stroke="#B77E52" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M44 66 q16 -8 32 0 q-16 6 -32 0 z" fill="#4A4A4A"/>' +
+      mouth +
+      '</svg>';
+  }
+
+  /* ---------------- dialogues ---------------- */
+  var ROUNDS = [
+    {lvl:1, card:'"Kitne aadmi the?" — Sambha ne kaha: ______', ask:"Line pooro karo",
+     o:["Sardar, do.","Sardar, teen.","Pata nahi sardar.","Bahut the, sardar."],a:0,
+     film:"Sholay", year:"1975", who:"Sambha · Mac Mohan, aur Gabbar · Amjad Khan",
+     ok:"Bilkul! Do aadmi. Aur wahi do aadmi Sholay ko amar kar gaye. Itni si baat, itna bada dialogue.",
+     no:"Arre nahi! Do the. Sirf do. Gabbar ke saamne 'teen' bolne ki himmat kisi me nahi thi."},
+
+    {lvl:1, card:'"Pushpa... I hate ______"', ask:"Line pooro karo",
+     o:["tears.","you.","noise.","drama."],a:0,
+     film:"Amar Prem", year:"1972", who:"Anand Babu · Rajesh Khanna",
+     ok:"Haan! Aansu. Rajesh Khanna ne ye line itni dheemi boli ki poora theatre chup ho jaata tha.",
+     no:"Nahi. 'I hate tears.' Aansu se nafrat. Ye dialogue aaj bhi rone wale ko chup kara deta hai."},
+
+    {lvl:1, card:'"Rishte mein toh hum tumhare baap lagte hain... naam hai ______"', ask:"Line pooro karo",
+     o:["Shahenshah.","Baadshah.","Sardar.","Don."],a:0,
+     film:"Shahenshah", year:"1988", who:"Amitabh Bachchan",
+     ok:"Shahenshah! Poora theatre is ek naam pe seeti maarta tha. Aur aaj bhi maarta hai.",
+     no:"Nahi. Shahenshah. Baadshah baad me aaya, pehle Shahenshah aaya tha."},
+
+    {lvl:1, card:'"Bade bade deshon mein aisi chhoti chhoti ______"', ask:"Line pooro karo",
+     o:["baatein hoti rehti hain, Senorita.","baatein hoti rehti hain, madam.","problems hoti rehti hain, Senorita.","cheezein hoti rehti hain, Senorita."],a:0,
+     film:"Dilwale Dulhania Le Jayenge", year:"1995", who:"Raj · Shah Rukh Khan",
+     ok:"Perfect. Aur 'Senorita' ke bina ye line adhoori hai. Wo ek word hi poora Europe hai.",
+     no:"Nahi. 'Baatein hoti rehti hain, Senorita.' Senorita bolo, warna Switzerland bhi kaam nahi aayega."},
+
+    {lvl:2, card:'"Mogambo khush hua."', ask:"Ye kis film ka dialogue hai?",
+     o:["Mr. India","Shaan","Karz","Don"],a:0,
+     film:"Mr. India", year:"1987", who:"Mogambo · Amrish Puri",
+     ok:"Mr. India! Amrish Puri ka Mogambo aaj bhi bachchon ko darata hai. Bade logon ko bhi.",
+     no:"Nahi. Mr. India. Mogambo ka ek hi gaon tha, aur wo Mr. India tha."},
+
+    {lvl:2, card:'"Pushpa, I hate tears."', ask:"Ye kis film ka dialogue hai?",
+     o:["Amar Prem","Anand","Kati Patang","Aradhana"],a:0,
+     film:"Amar Prem", year:"1972", who:"Anand Babu · Rajesh Khanna",
+     ok:"Amar Prem. Rajesh Khanna ka sabse dheema, sabse dard bhara dialogue.",
+     no:"Nahi. Amar Prem. Anand me bhi aansu hain, par Pushpa sirf Amar Prem me hai."},
+
+    {lvl:2, card:'"Ye haath mujhe de de Thakur."', ask:"Ye kis film ka dialogue hai?",
+     o:["Sholay","Deewaar","Kaalia","Shaan"],a:0,
+     film:"Sholay", year:"1975", who:"Gabbar Singh · Amjad Khan",
+     ok:"Sholay! Aur ye line bolne ke baad Gabbar ki jo hansi thi, wo aaj tak kisi ne copy nahi kar paya.",
+     no:"Nahi. Sholay. Thakur aur Gabbar dono Sholay ke. Deewaar me haath nahi, imaan ka sawaal tha."},
+
+    {lvl:2, card:'"All is well."', ask:"Ye kis film ka dialogue hai?",
+     o:["3 Idiots","PK","Dangal","Chhichhore"],a:0,
+     film:"3 Idiots", year:"2009", who:"Rancho · Aamir Khan",
+     ok:"3 Idiots! Aur ye line aaj bhi exam se pehle ghar walon ko yaad aati hai.",
+     no:"Nahi. 3 Idiots. PK me bhi Aamir hain, par 'All is well' Rancho ka hai."},
+
+    {lvl:3, card:'"Aaj mere paas bangla hai, gaadi hai, bank balance hai... tumhare paas kya hai?"', ask:"Aage kya bola?",
+     o:["Mere paas maa hai.","Mere paas sapne hain.","Mere paas imaan hai.","Mere paas himmat hai."],a:0,
+     film:"Deewaar", year:"1975", who:"Vijay · Amitabh Bachchan",
+     ok:"'Mere paas maa hai.' Salim-Javed ki script aur Amitabh ki awaaz - dono ne milkar ye line amar kar di.",
+     no:"Nahi. 'Mere paas maa hai.' Ye line aaj bhi har bhai ko chup kara deti hai."},
+
+    {lvl:3, card:'"Hum jahan khade ho jaate hain..."', ask:"Aage kya bola?",
+     o:["line wahin se shuru hoti hai.","wahan duniya badal jaati hai.","line wahin khatam hoti hai.","wahin se history banti hai."],a:0,
+     film:"Kaalia", year:"1981", who:"Kallu · Amitabh Bachchan",
+     ok:"Kaalia. Aur ye line aaj bhi railway ki queue me kaam aati hai.",
+     no:"Nahi. 'Line wahin se shuru hoti hai.' Kaalia. Character ka naam Kallu."},
+
+    {lvl:3, card:'"Don ko pakadna mushkil hi nahi..."', ask:"Aage kya bola?",
+     o:["namumkin hai.","impossible hai.","bewakoofi hai.","asal me aasan hai."],a:0,
+     film:"Don", year:"1978", who:"Don · Amitabh Bachchan",
+     ok:"Namumkin hai. 1978 me is line ne Bollywood ko sikha diya ki villain bhi hero ho sakta hai.",
+     no:"Nahi. 'Namumkin hai.' Don ke saamne 'impossible' bolna bhi mushkil hai."},
+
+    {lvl:3, card:'"Sattar minute. Tumhare paas sattar minute hain..."', ask:"Aage kya bola?",
+     o:["khel ke dikhao.","haar mat maano.","jeet ke dikhao.","dum dikhao."],a:0,
+     film:"Chak De! India", year:"2007", who:"Kabir Khan · Shah Rukh Khan",
+     ok:"Khel ke dikhao. Aur uske baad hockey ka itihaas badal gaya.",
+     no:"Nahi. 'Khel ke dikhao.' Coach Kabir Khan ka sabse chhota aur sabse bada speech."}
+  ];
+
+  var CHACHA = [
+    "Chalo shuru karte hain. Main dialogue bolunga, tum pehchano. Galat bole to main dobara bolunga, zyada loud.",
+    "Dhyan se. Dialogue wo nahi jo yaad hai, wo hai jo Chacha bhoolte nahi.",
+    "Beta, Bollywood ka dialogue WhatsApp forward nahi hota. Wo khoon me hota hai.",
+    "Ek baat yaad rakhna: jo dialogue tumhare Papa ne shaadi me sunaya, wo bhi isi test me aata hai."
+  ];
+
+  var LEVEL_NAME = {1:"Level 1 · Line pooro karo", 2:"Level 2 · Film pehchano", 3:"Level 3 · Aage kya bola"};
+
+  var state = {order:ROUNDS.slice(), i:0, score:0, streak:0, best:0, correct:0, answered:false};
+
+  /* ---------------- sound ---------------- */
+  var actx = null;
+  function tone(freq, dur, type, gain){
+    try{
+      if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq; g.gain.value = gain || 0.06;
+      o.connect(g); g.connect(actx.destination);
+      var now = actx.currentTime;
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      o.start(now); o.stop(now + dur);
+    }catch(e){}
+  }
+  function sfxGood(){ tone(392,.14,"triangle",.07); setTimeout(function(){tone(587,.2,"triangle",.07);},110); }
+  function sfxBad(){ tone(147,.26,"sawtooth",.05); }
+
+  var typeTimer = null, faceEl = null;
+  function setFace(mood){
+    var el = faceEl || $("face");
+    if(!el) return;
+    el.innerHTML = faceSVG(mood);
+    el.classList.add("pop");
+    setTimeout(function(){ el.classList.remove("pop"); }, 190);
+  }
+  function say(text, mood, target){
+    var b = target || $("bubbleText");
+    setFace(mood || "idle");
+    if(typeTimer) clearInterval(typeTimer);
+    b.textContent = "";
+    var i = 0;
+    typeTimer = setInterval(function(){
+      i += 2; b.textContent = text.slice(0, i);
+      if(i >= text.length){ clearInterval(typeTimer); typeTimer = null; }
+    }, 12);
+  }
+  function floatPts(n, el){
+    var f = document.createElement("div");
+    f.className = "float"; f.textContent = "+" + n;
+    var r = el.getBoundingClientRect();
+    f.style.left = (r.left + r.width*0.5 - 18) + "px";
+    f.style.top = (r.top - 6) + "px";
+    document.body.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 950);
+  }
+  function show(id){ ["viewIntro","viewPlay","viewInterval","viewEnd"].forEach(function(v){ $(v).classList.toggle("hidden", v !== id); }); }
+
+  function start(){
+    state.i = 0; state.score = 0; state.streak = 0; state.best = 0; state.correct = 0;
+    $("scoreTop").textContent = "0";
+    faceEl = $("face");
+    show("viewPlay");
+    say(CHACHA[0], "drama");
+    render();
+  }
+
+  function render(){
+    var r = state.order[state.i];
+    state.answered = false;
+    $("lvlLbl").textContent = LEVEL_NAME[r.lvl];
+    $("roundLbl").textContent = (state.i+1) + " / " + state.order.length;
+    $("tagLbl").textContent = "Dialogue";
+    $("lineText").textContent = r.card;
+    $("lineWho").textContent = r.lvl === 2 ? "Kaunsi film? Kaun bola? Chacha intezaar kar rahe hain." : (r.lvl === 3 ? "Chacha ruk gaye hain. Aage kya bola?" : "Chacha ruk gaye hain... line pooro.");
+    var dots = $("dots");
+    dots.innerHTML = "";
+    for(var i=0;i<state.order.length;i++){
+      var d = document.createElement("i");
+      if(i < state.i) d.className = "done";
+      else if(i === state.i) d.className = "now";
+      dots.appendChild(d);
+    }
+    $("reveal").classList.add("hidden");
+    var box = $("opts");
+    box.innerHTML = "";
+    var keys = ["A","B","C","D"];
+    r.o.forEach(function(txt, idx){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.i = idx;
+      b.innerHTML = '<span class="k">' + keys[idx] + '</span><span class="t"></span>';
+      b.querySelector(".t").textContent = txt;
+      b.addEventListener("click", function(){ answer(idx, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function answer(pick, el){
+    if(state.answered) return;
+    state.answered = true;
+    var r = state.order[state.i];
+    var right = pick === r.a;
+    Array.prototype.slice.call(document.querySelectorAll(".opt")).forEach(function(b){
+      b.disabled = true;
+      var i = parseInt(b.dataset.i, 10);
+      if(i === r.a) b.classList.add("correct");
+      else if(i === pick) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var mult = r.lvl === 1 ? 1 : (r.lvl === 2 ? 1.5 : 2);
+    if(right){
+      state.correct++; state.streak++;
+      if(state.streak > state.best) state.best = state.streak;
+      var gained = Math.round((100 + Math.min(60,(state.streak-1)*20)) * mult);
+      state.score += gained;
+      $("scoreTop").textContent = state.score;
+      if(el) floatPts(gained, el);
+      sfxGood();
+      say(r.ok, "laugh");
+    } else {
+      state.streak = 0;
+      sfxBad();
+      say(r.no, "sad");
+    }
+    $("fname").textContent = r.film + " (" + r.year + ")";
+    $("fmeta").textContent = r.who;
+    var tick = $("tick");
+    tick.className = "tick " + (right ? "good" : "bad");
+    tick.textContent = right ? "✓" : "✗";
+    $("whyText").textContent = "Sahi jawab: " + r.o[r.a] + "  ·  " + r.film + ", " + r.year + " — " + r.who + ".";
+    $("reveal").classList.remove("hidden");
+    $("nextBtn").textContent = (state.i + 1 >= state.order.length) ? "Interval khatam, result →" : "Aage →";
+    setTimeout(function(){ $("reveal").scrollIntoView({behavior:"smooth", block:"nearest"}); }, 120);
+  }
+
+  function next(){
+    var done = state.i + 1;
+    if(done >= state.order.length){ end(); return; }
+    if(done === 4 || done === 8){ interval(done); return; }
+    state.i = done;
+    render();
+  }
+
+  function interval(done){
+    state.i = done;
+    show("viewInterval");
+    faceEl = $("intFace");
+    if(done === 4){
+      $("intTitle").textContent = "Chai break, phir film ka naam";
+      $("intBubble").textContent = "Ruko! Chai pee lo. Agle level me main sirf dialogue bolunga aur tumhe film batani hogi. Yahan se asli test shuru.";
+      setFace("drama");
+    } else {
+      $("intTitle").textContent = "Level 3: aage kya bola?";
+      $("intBubble").textContent = "Ab sabse mushkil. Main aadha dialogue bolunga, tum aage bolo. Jo galat bolega, usse main 'Kuch Kuch Hota Hai' ka poora climax sunaunga.";
+      setFace("smug");
+    }
+  }
+
+  function end(){
+    show("viewEnd");
+    faceEl = $("endFace");
+    var acc = state.correct / state.order.length;
+    var rank, line;
+    if(acc >= 0.85){ rank = "Ghar ka Amitabh"; line = "Chacha tumhe apna successor maan rahe hain. Unki kursi, unka paan, sab tumhara."; }
+    else if(acc >= 0.65){ rank = "Filmy Bhatija"; line = "Tumhare paas dialogue hain. Bas awaaz thodi aur gehri karni hai."; }
+    else if(acc >= 0.45){ rank = "Sunday Picture Wala"; line = "Tum film dekh ke bhool jaate ho. Chacha nahi bhoolte. Isliye wo Chacha hain."; }
+    else if(acc >= 0.25){ rank = "Serial ka Junior Artist"; line = "Tumne dialogue suna hai, yaad nahi rakha. Koi baat nahi, Chacha dobara sunayenge. Zyada loud."; }
+    else { rank = "Chacha ka Naya Student"; line = "Shuruaat kharab nahi hai. Chacha kehte hain: pehle dialogue, phir acting, phir award."; }
+    if(acc >= 0.65){ line += " Chacha ne tumhare liye apna signature dialogue reserve rakha hai."; }
+    $("finalScore").textContent = state.score;
+    $("rankName").textContent = rank;
+    $("rankLine").textContent = line;
+    $("stCorrect").textContent = state.correct + "/" + state.order.length;
+    $("stBest").textContent = state.best;
+    $("stLevel").textContent = "3";
+    say(acc >= 0.65 ? "Waah beta waah. Ab tum mere saath stage pe dialogue bol sakte ho. Bas mic mujhe dena." : "Koi baat nahi beta. Picture abhi baaki hai. Ek aur show karte hain.", acc >= 0.65 ? "laugh" : "smug", $("endBubble"));
+    $("sigText").textContent = "";
+  }
+
+  $("startBtn").addEventListener("click", start);
+  $("intBtn").addEventListener("click", function(){ show("viewPlay"); faceEl = $("face"); render(); say(CHACHA[state.i % CHACHA.length], "idle"); });
+  $("againBtn").addEventListener("click", function(){ show("viewIntro"); faceEl = null; });
+  $("nextBtn").addEventListener("click", next);
+  $("sigBtn").addEventListener("click", function(){
+    $("sigText").textContent = "Shahenshah (1988): \"Rishte mein toh hum tumhare baap lagte hain, naam hai Shahenshah.\" — Chacha ka signature. Har shaadi, har retirement party, har jagah.";
+  });
+  $("heroFace").innerHTML = faceSVG("drama");
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && state.answered && !$("reveal").classList.contains("hidden")){ next(); }
+  });
+
+  window.__game = {state: state, ROUNDS: ROUNDS};
+})();
+</script>
+</body>
+</html>
